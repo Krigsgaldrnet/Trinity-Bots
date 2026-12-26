@@ -95414,7 +95414,7 @@ index 005e0d8e6..303be7b6d 100644
          _owner->AtEnterCombat();
          if (_owner->GetTypeId() != TYPEID_UNIT)
 diff --git a/src/server/game/Combat/ThreatManager.cpp b/src/server/game/Combat/ThreatManager.cpp
-index 88f10d7ba..5f411de8d 100644
+index ba5cd72f1..0dbde49d3 100644
 --- a/src/server/game/Combat/ThreatManager.cpp
 +++ b/src/server/game/Combat/ThreatManager.cpp
 @@ -35,6 +35,10 @@
@@ -95930,10 +95930,10 @@ index f7ebb039c..61d1bd00d 100644
      }
  }
 diff --git a/src/server/game/Entities/Creature/Creature.cpp b/src/server/game/Entities/Creature/Creature.cpp
-index a0fa59a1a..375439288 100644
+index 7cab92f37..627809320 100644
 --- a/src/server/game/Entities/Creature/Creature.cpp
 +++ b/src/server/game/Entities/Creature/Creature.cpp
-@@ -58,6 +58,13 @@
+@@ -59,6 +59,13 @@
  CreatureMovementData::CreatureMovementData() : Ground(CreatureGroundMovementType::Run), Flight(CreatureFlightMovementType::None), Swim(true), Rooted(false), Chase(CreatureChaseMovementType::Run),
  Random(CreatureRandomMovementType::Walk), InteractionPauseTimer(sWorld->getIntConfig(CONFIG_CREATURE_STOP_FOR_PLAYER)) { }
  
@@ -95947,7 +95947,7 @@ index a0fa59a1a..375439288 100644
  std::string CreatureMovementData::ToString() const
  {
      char const* const GroundStates[] = { "None", "Run", "Hover" };
-@@ -274,6 +281,11 @@ Creature::Creature(bool isWorldObject): Unit(isWorldObject), MapObject(), m_grou
+@@ -275,6 +282,11 @@ Creature::Creature(bool isWorldObject): Unit(isWorldObject), MapObject(), m_grou
  
      ResetLootMode(); // restore default loot mode
      m_isTempWorldObject = false;
@@ -95959,7 +95959,7 @@ index a0fa59a1a..375439288 100644
  }
  
  void Creature::AddToWorld()
-@@ -368,6 +380,11 @@ bool Creature::IsFormationLeaderMoveAllowed() const
+@@ -369,6 +381,11 @@ bool Creature::IsFormationLeaderMoveAllowed() const
  
  void Creature::RemoveCorpse(bool setSpawnTime, bool destroyForNearbyPlayers)
  {
@@ -95971,7 +95971,7 @@ index a0fa59a1a..375439288 100644
      if (getDeathState() != CORPSE)
          return;
  
-@@ -670,6 +687,29 @@ void Creature::SetPhaseMask(uint32 newPhaseMask, bool update)
+@@ -671,6 +688,29 @@ void Creature::SetPhaseMask(uint32 newPhaseMask, bool update)
  
  void Creature::Update(uint32 diff)
  {
@@ -96001,7 +96001,7 @@ index a0fa59a1a..375439288 100644
      if (IsAIEnabled() && m_triggerJustAppeared && m_deathState != DEAD)
      {
          if (m_respawnCompatibilityMode && m_vehicleKit)
-@@ -692,6 +732,10 @@ void Creature::Update(uint32 diff)
+@@ -693,6 +733,10 @@ void Creature::Update(uint32 diff)
              break;
          case DEAD:
          {
@@ -96012,7 +96012,7 @@ index a0fa59a1a..375439288 100644
              if (!m_respawnCompatibilityMode)
              {
                  TC_LOG_ERROR("entities.unit", "Creature {} in wrong state: DEAD (3)", GetGUID().ToString());
-@@ -757,8 +801,21 @@ void Creature::Update(uint32 diff)
+@@ -758,8 +802,21 @@ void Creature::Update(uint32 diff)
                  else
                      m_groupLootTimer -= diff;
              }
@@ -96034,7 +96034,7 @@ index a0fa59a1a..375439288 100644
                  RemoveCorpse(false);
                  TC_LOG_DEBUG("entities.unit", "Removing corpse... {} ", GetEntry());
              }
-@@ -770,6 +827,9 @@ void Creature::Update(uint32 diff)
+@@ -771,6 +828,9 @@ void Creature::Update(uint32 diff)
  
              // creature can be dead after Unit::Update call
              // CORPSE/DEAD state will processed at next tick (in other case death timer will be updated unexpectedly)
@@ -96044,7 +96044,7 @@ index a0fa59a1a..375439288 100644
              if (!IsAlive())
                  break;
  
-@@ -823,6 +883,11 @@ void Creature::Update(uint32 diff)
+@@ -824,6 +884,11 @@ void Creature::Update(uint32 diff)
  
              Unit::AIUpdateTick(diff);
  
@@ -96056,7 +96056,7 @@ index a0fa59a1a..375439288 100644
              // creature can be dead after UpdateAI call
              // CORPSE/DEAD state will processed at next tick (in other case death timer will be updated unexpectedly)
              if (!IsAlive())
-@@ -1008,6 +1073,11 @@ bool Creature::AIM_Create(CreatureAI* ai /*= nullptr*/)
+@@ -1009,6 +1074,11 @@ bool Creature::AIM_Create(CreatureAI* ai /*= nullptr*/)
  {
      Motion_Initialize();
  
@@ -96068,7 +96068,7 @@ index a0fa59a1a..375439288 100644
      SetAI(ai ? ai : FactorySelector::SelectAI(this));
  
      return true;
-@@ -1279,7 +1349,16 @@ void Creature::SetLootRecipient(Unit* unit, bool withGroup)
+@@ -1280,7 +1350,16 @@ void Creature::SetLootRecipient(Unit* unit, bool withGroup)
      if (unit->GetTypeId() != TYPEID_PLAYER && !unit->IsVehicle())
          return;
  
@@ -96085,7 +96085,7 @@ index a0fa59a1a..375439288 100644
      if (!player)                                             // normal creature, no player involved
          return;
  
-@@ -1292,6 +1371,11 @@ void Creature::SetLootRecipient(Unit* unit, bool withGroup)
+@@ -1293,6 +1372,11 @@ void Creature::SetLootRecipient(Unit* unit, bool withGroup)
      else
          m_lootRecipientGroup = ObjectGuid::Empty;
  
@@ -96097,7 +96097,7 @@ index a0fa59a1a..375439288 100644
      SetDynamicFlag(UNIT_DYNFLAG_TAPPED);
  }
  
-@@ -1310,6 +1394,11 @@ bool Creature::isTappedBy(Player const* player) const
+@@ -1311,6 +1395,11 @@ bool Creature::isTappedBy(Player const* player) const
  
  void Creature::SaveToDB()
  {
@@ -96109,7 +96109,7 @@ index a0fa59a1a..375439288 100644
      // this should only be used when the creature has already been loaded
      // preferably after adding to map, because mapid may not be valid otherwise
      CreatureData const* data = sObjectMgr->GetCreatureData(m_spawnId);
-@@ -1325,6 +1414,11 @@ void Creature::SaveToDB()
+@@ -1326,6 +1415,11 @@ void Creature::SaveToDB()
  
  void Creature::SaveToDB(uint32 mapid, uint8 spawnMask, uint32 phaseMask)
  {
@@ -96121,7 +96121,7 @@ index a0fa59a1a..375439288 100644
      // update in loaded data
      if (!m_spawnId)
          m_spawnId = sObjectMgr->GenerateCreatureSpawnId();
-@@ -1486,6 +1580,14 @@ void Creature::UpdateLevelDependantStats()
+@@ -1487,6 +1581,14 @@ void Creature::UpdateLevelDependantStats()
      m_baseAttackPower       = stats->AttackPower;
      m_baseRangedAttackPower = stats->RangedAttackPower;
  
@@ -96136,7 +96136,7 @@ index a0fa59a1a..375439288 100644
      float armor = (float)stats->GenerateArmor(cInfo); /// @todo Why is this treated as uint32 when it's a float?
      SetStatFlatModifier(UNIT_MOD_ARMOR, BASE_VALUE, armor);
  }
-@@ -1638,6 +1740,11 @@ bool Creature::LoadFromDB(ObjectGuid::LowType spawnId, Map* map, bool addToMap,
+@@ -1639,6 +1741,11 @@ bool Creature::LoadFromDB(ObjectGuid::LowType spawnId, Map* map, bool addToMap,
          return false;
      }
  
@@ -96148,7 +96148,7 @@ index a0fa59a1a..375439288 100644
      m_spawnId = spawnId;
  
      m_respawnCompatibilityMode = ((data->spawnGroupData->flags & SPAWNGROUP_FLAG_COMPATIBILITY_MODE) != 0);
-@@ -1653,6 +1760,11 @@ bool Creature::LoadFromDB(ObjectGuid::LowType spawnId, Map* map, bool addToMap,
+@@ -1654,6 +1761,11 @@ bool Creature::LoadFromDB(ObjectGuid::LowType spawnId, Map* map, bool addToMap,
  
      m_deathState = ALIVE;
  
@@ -96160,7 +96160,7 @@ index a0fa59a1a..375439288 100644
      m_respawnTime = GetMap()->GetCreatureRespawnTime(m_spawnId);
  
      if (!m_respawnTime && !map->IsSpawnGroupActive(data->spawnGroupData->groupId))
-@@ -1702,6 +1814,24 @@ bool Creature::LoadFromDB(ObjectGuid::LowType spawnId, Map* map, bool addToMap,
+@@ -1703,6 +1815,24 @@ bool Creature::LoadFromDB(ObjectGuid::LowType spawnId, Map* map, bool addToMap,
  
      m_stringIds[AsUnderlyingType(StringIdType::Spawn)] = &data->StringId;
  
@@ -96185,7 +96185,7 @@ index a0fa59a1a..375439288 100644
      if (addToMap && !GetMap()->AddToMap(this))
          return false;
      return true;
-@@ -1715,6 +1845,11 @@ void Creature::SetCanDualWield(bool value)
+@@ -1716,6 +1846,11 @@ void Creature::SetCanDualWield(bool value)
  
  void Creature::LoadEquipment(int8 id, bool force /*= true*/)
  {
@@ -96197,7 +96197,7 @@ index a0fa59a1a..375439288 100644
      if (id == 0)
      {
          if (force)
-@@ -1861,6 +1996,11 @@ bool Creature::IsInvisibleDueToDespawn() const
+@@ -1862,6 +1997,11 @@ bool Creature::IsInvisibleDueToDespawn() const
      if (IsAlive() || isDying() || m_corpseRemoveTime > GameTime::GetGameTime())
          return false;
  
@@ -96209,7 +96209,7 @@ index a0fa59a1a..375439288 100644
      return true;
  }
  
-@@ -1878,9 +2018,18 @@ bool Creature::CanStartAttack(Unit const* who, bool force) const
+@@ -1879,9 +2019,18 @@ bool Creature::CanStartAttack(Unit const* who, bool force) const
          return false;
  
      // This set of checks is should be done only for creatures
@@ -96228,7 +96228,7 @@ index a0fa59a1a..375439288 100644
  
      // Do not attack non-combat pets
      if (who->GetTypeId() == TYPEID_UNIT && who->GetCreatureType() == CREATURE_TYPE_NON_COMBAT_PET)
-@@ -2066,6 +2215,11 @@ void Creature::setDeathState(DeathState s)
+@@ -2067,6 +2216,11 @@ void Creature::setDeathState(DeathState s)
  
  void Creature::Respawn(bool force)
  {
@@ -96240,7 +96240,7 @@ index a0fa59a1a..375439288 100644
      if (force)
      {
          if (IsAlive())
-@@ -2129,6 +2283,11 @@ void Creature::Respawn(bool force)
+@@ -2130,6 +2284,11 @@ void Creature::Respawn(bool force)
  
  void Creature::ForcedDespawn(uint32 timeMSToDespawn, Seconds forceRespawnTimer)
  {
@@ -96252,7 +96252,7 @@ index a0fa59a1a..375439288 100644
      if (timeMSToDespawn)
      {
          m_Events.AddEvent(new ForcedDespawnDelayEvent(*this, forceRespawnTimer), m_Events.CalculateTime(Milliseconds(timeMSToDespawn)));
-@@ -2396,6 +2555,11 @@ bool Creature::CanAssistTo(Unit const* u, Unit const* enemy, bool checkfaction /
+@@ -2397,6 +2556,11 @@ bool Creature::CanAssistTo(Unit const* u, Unit const* enemy, bool checkfaction /
      if (!GetCharmerOrOwnerGUID().IsEmpty())
          return false;
  
@@ -96264,7 +96264,7 @@ index a0fa59a1a..375439288 100644
      // only from same creature faction
      if (checkfaction)
      {
-@@ -2455,6 +2619,12 @@ void Creature::SaveRespawnTime(uint32 forceDelay)
+@@ -2456,6 +2620,12 @@ void Creature::SaveRespawnTime(uint32 forceDelay)
          ri.type = SPAWN_TYPE_CREATURE;
          ri.spawnId = m_spawnId;
          ri.respawnTime = m_respawnTime;
@@ -97807,10 +97807,10 @@ index 662f8c6b0..fbc345c40 100644
      uint32 _xp;
      bool _isFullXP;
 diff --git a/src/server/game/Entities/Player/Player.cpp b/src/server/game/Entities/Player/Player.cpp
-index 7aa857778..90519339c 100644
+index 2abd1b466..e67d6d383 100644
 --- a/src/server/game/Entities/Player/Player.cpp
 +++ b/src/server/game/Entities/Player/Player.cpp
-@@ -114,6 +114,12 @@
+@@ -117,6 +117,12 @@
  #include "WorldSession.h"
  #include "WorldStatePackets.h"
  
@@ -97823,7 +97823,7 @@ index 7aa857778..90519339c 100644
  #define ZONE_UPDATE_INTERVAL (1*IN_MILLISECONDS)
  
  // corpse reclaim times
-@@ -336,6 +342,10 @@ Player::Player(WorldSession* session): Unit(true)
+@@ -339,6 +345,10 @@ Player::Player(WorldSession* session): Unit(true)
  
      m_achievementMgr = new AchievementMgr(this);
      m_reputationMgr = new ReputationMgr(this);
@@ -97834,7 +97834,7 @@ index 7aa857778..90519339c 100644
  }
  
  Player::~Player()
-@@ -367,6 +377,10 @@ Player::~Player()
+@@ -370,6 +380,10 @@ Player::~Player()
      delete m_reputationMgr;
      delete _cinematicMgr;
  
@@ -97845,7 +97845,7 @@ index 7aa857778..90519339c 100644
      sWorld->DecreasePlayerCount();
  }
  
-@@ -1250,6 +1264,10 @@ void Player::Update(uint32 p_time)
+@@ -1253,6 +1267,10 @@ void Player::Update(uint32 p_time)
  
      if (IsHasDelayedTeleport())
          TeleportTo(m_teleport_dest, m_teleport_options);
@@ -97856,7 +97856,7 @@ index 7aa857778..90519339c 100644
  }
  
  void Player::Heartbeat()
-@@ -1714,6 +1732,11 @@ bool Player::TeleportTo(uint32 mapid, float x, float y, float z, float orientati
+@@ -1523,6 +1541,11 @@ bool Player::TeleportTo(uint32 mapid, float x, float y, float z, float orientati
              if (pet)
                  UnsummonPetTemporaryIfAny();
  
@@ -97868,7 +97868,7 @@ index 7aa857778..90519339c 100644
              // remove all dyn objects
              RemoveAllDynObjects();
  
-@@ -1903,6 +1926,25 @@ bool Player::IsImmunedToSpellEffect(SpellInfo const* spellInfo, SpellEffectInfo
+@@ -1712,6 +1735,25 @@ bool Player::IsImmunedToSpellEffect(SpellInfo const* spellInfo, SpellEffectInfo
      return Unit::IsImmunedToSpellEffect(spellInfo, spellEffectInfo, caster, requireImmunityPurgesEffectAttribute);
  }
  
@@ -97894,7 +97894,7 @@ index 7aa857778..90519339c 100644
  void Player::RegenerateAll()
  {
      m_regenTimerCount += m_regenTimer;
-@@ -2156,6 +2198,11 @@ Creature* Player::GetNPCIfCanInteractWith(ObjectGuid const& guid, NPCFlags npcFl
+@@ -1965,6 +2007,11 @@ Creature* Player::GetNPCIfCanInteractWith(ObjectGuid const& guid, NPCFlags npcFl
      if (!creature->GetCharmerGUID().IsEmpty())
          return nullptr;
  
@@ -97906,7 +97906,7 @@ index 7aa857778..90519339c 100644
      // not unfriendly/hostile
      if (creature->GetReactionTo(this) <= REP_UNFRIENDLY)
          return nullptr;
-@@ -2279,6 +2326,10 @@ void Player::SetGameMaster(bool on)
+@@ -2088,6 +2135,10 @@ void Player::SetGameMaster(bool on)
          m_serverSideVisibilityDetect.SetValue(SERVERSIDE_VISIBILITY_GM, SEC_PLAYER);
      }
  
@@ -97917,7 +97917,7 @@ index 7aa857778..90519339c 100644
      UpdateObjectVisibility();
  }
  
-@@ -2360,6 +2411,57 @@ void Player::RemoveFromGroup(Group* group, ObjectGuid guid, RemoveMethod method
+@@ -2169,6 +2220,57 @@ void Player::RemoveFromGroup(Group* group, ObjectGuid guid, RemoveMethod method
      if (!group)
          return;
  
@@ -97975,7 +97975,7 @@ index 7aa857778..90519339c 100644
      group->RemoveMember(guid, method, kicker, reason);
  }
  
-@@ -2394,6 +2496,9 @@ void Player::GiveXP(uint32 xp, Unit* victim, float group_rate)
+@@ -2203,6 +2305,9 @@ void Player::GiveXP(uint32 xp, Unit* victim, float group_rate)
          return;
  
      if (victim && victim->GetTypeId() == TYPEID_UNIT && !victim->ToCreature()->hasLootRecipient())
@@ -97985,7 +97985,7 @@ index 7aa857778..90519339c 100644
          return;
  
      uint8 level = GetLevel();
-@@ -2532,6 +2637,10 @@ void Player::GiveLevel(uint8 level)
+@@ -2341,6 +2446,10 @@ void Player::GiveLevel(uint8 level)
      SendQuestGiverStatusMultiple();
  
      sScriptMgr->OnPlayerLevelChanged(this, oldLevel);
@@ -97996,7 +97996,7 @@ index 7aa857778..90519339c 100644
  }
  
  bool Player::IsMaxLevel() const
-@@ -4245,6 +4354,13 @@ void Player::DeleteFromDB(ObjectGuid playerguid, uint32 accountId, bool updateRe
+@@ -4054,6 +4163,13 @@ void Player::DeleteFromDB(ObjectGuid playerguid, uint32 accountId, bool updateRe
              trans->Append(stmt);
  
              Corpse::DeleteFromDB(playerguid, trans);
@@ -98010,7 +98010,7 @@ index 7aa857778..90519339c 100644
              break;
          }
          // The character gets unlinked from the account, the name gets freed up and appears as deleted ingame
-@@ -6587,6 +6703,49 @@ bool Player::RewardHonor(Unit* victim, uint32 groupsize, int32 honor, bool pvpto
+@@ -6396,6 +6512,49 @@ bool Player::RewardHonor(Unit* victim, uint32 groupsize, int32 honor, bool pvpto
              UpdateAchievementCriteria(ACHIEVEMENT_CRITERIA_TYPE_HONORABLE_KILL, 1, 0, victim);
              UpdateAchievementCriteria(ACHIEVEMENT_CRITERIA_TYPE_SPECIAL_PVP_KILL, 1, 0, victim);
          }
@@ -98060,7 +98060,7 @@ index 7aa857778..90519339c 100644
          else
          {
              if (!victim->ToCreature()->IsRacialLeader())
-@@ -8167,6 +8326,14 @@ void Player::SendLoot(ObjectGuid guid, LootType loot_type)
+@@ -7976,6 +8135,14 @@ void Player::SendLoot(ObjectGuid guid, LootType loot_type)
                  if (GameObjectTemplateAddon const* addon = go->GetTemplateAddon())
                      loot->generateMoneyLoot(addon->Mingold, addon->Maxgold);
  
@@ -98075,7 +98075,7 @@ index 7aa857778..90519339c 100644
              if (loot_type == LOOT_FISHING)
                  go->getFishLoot(loot, this);
              else if (loot_type == LOOT_FISHING_JUNK)
-@@ -17602,6 +17769,10 @@ bool Player::LoadFromDB(ObjectGuid guid, CharacterDatabaseQueryHolder const& hol
+@@ -17411,6 +17578,10 @@ bool Player::LoadFromDB(ObjectGuid guid, CharacterDatabaseQueryHolder const& hol
  
      _LoadEquipmentSets(holder.GetPreparedResult(PLAYER_LOGIN_QUERY_LOAD_EQUIPMENT_SETS));
  
@@ -98086,7 +98086,7 @@ index 7aa857778..90519339c 100644
      return true;
  }
  
-@@ -19317,6 +19488,12 @@ void Player::SaveToDB(CharacterDatabaseTransaction trans, bool create /* = false
+@@ -19126,6 +19297,12 @@ void Player::SaveToDB(CharacterDatabaseTransaction trans, bool create /* = false
      // save pet (hunter pet level and experience and all type pets health/mana).
      if (Pet* pet = GetPet())
          pet->SavePetToDB(PET_SAVE_AS_CURRENT);
@@ -98099,7 +98099,7 @@ index 7aa857778..90519339c 100644
  }
  
  // fast save function for item/money cheating preventing - save only inventory and money state
-@@ -21423,6 +21600,18 @@ bool Player::BuyItemFromVendorSlot(ObjectGuid vendorguid, uint32 vendorslot, uin
+@@ -21231,6 +21408,18 @@ bool Player::BuyItemFromVendorSlot(ObjectGuid vendorguid, uint32 vendorslot, uin
          return false;
      }
  
@@ -98118,7 +98118,7 @@ index 7aa857778..90519339c 100644
      if (!(pProto->GetAllowableClass() & GetClassMask()) && pProto->GetBonding() == BIND_WHEN_PICKED_UP && !IsGameMaster())
      {
          SendBuyError(BUY_ERR_CANT_FIND_ITEM, nullptr, vendorslot);
-@@ -21697,6 +21886,10 @@ void Player::UpdatePvP(bool state, bool _override)
+@@ -21505,6 +21694,10 @@ void Player::UpdatePvP(bool state, bool _override)
          pvpInfo.EndTimer = GameTime::GetGameTime();
          SetPvP(state);
      }
@@ -98129,7 +98129,7 @@ index 7aa857778..90519339c 100644
  }
  
  void Player::UpdatePotionCooldown(Spell* spell)
-@@ -23560,6 +23753,11 @@ bool Player::isHonorOrXPTarget(Unit const* victim) const
+@@ -23386,6 +23579,11 @@ bool Player::isHonorOrXPTarget(Unit const* victim) const
  
      if (Creature const* creature = victim->ToCreature())
      {
@@ -98142,7 +98142,7 @@ index 7aa857778..90519339c 100644
              return false;
      }
 diff --git a/src/server/game/Entities/Player/Player.h b/src/server/game/Entities/Player/Player.h
-index 661b231a6..b03732c28 100644
+index 05d22475a..71e28dc72 100644
 --- a/src/server/game/Entities/Player/Player.h
 +++ b/src/server/game/Entities/Player/Player.h
 @@ -82,6 +82,10 @@ enum LootError : uint8;
@@ -98156,7 +98156,7 @@ index 661b231a6..b03732c28 100644
  namespace WorldPackets
  {
      namespace Character
-@@ -2249,6 +2253,18 @@ class TC_GAME_API Player : public Unit, public GridObject<Player>
+@@ -2235,6 +2239,18 @@ class TC_GAME_API Player : public Unit, public GridObject<Player>
  
          std::string GetDebugInfo() const override;
  
@@ -98175,7 +98175,7 @@ index 661b231a6..b03732c28 100644
      protected:
          // Gamemaster whisper whitelist
          GuidList WhisperList;
-@@ -2494,6 +2510,14 @@ class TC_GAME_API Player : public Unit, public GridObject<Player>
+@@ -2480,6 +2496,14 @@ class TC_GAME_API Player : public Unit, public GridObject<Player>
          bool m_needsZoneUpdate;
  
      private:
@@ -98328,10 +98328,10 @@ index ad3969020..dc7bd6e0d 100644
          }
      }
 diff --git a/src/server/game/Entities/Unit/Unit.cpp b/src/server/game/Entities/Unit/Unit.cpp
-index 38b49a27c..d548c920b 100644
+index 6bca298ca..c2ac25550 100644
 --- a/src/server/game/Entities/Unit/Unit.cpp
 +++ b/src/server/game/Entities/Unit/Unit.cpp
-@@ -85,6 +85,11 @@
+@@ -86,6 +86,11 @@
  #include "WorldSession.h"
  #include <cmath>
  
@@ -98343,7 +98343,7 @@ index 38b49a27c..d548c920b 100644
  float baseMoveSpeed[MAX_MOVE_TYPE] =
  {
      2.5f,                  // MOVE_WALK
-@@ -189,6 +194,10 @@ DamageInfo::DamageInfo(SpellNonMeleeDamage const& spellNonMeleeDamage, DamageEff
+@@ -190,6 +195,10 @@ DamageInfo::DamageInfo(SpellNonMeleeDamage const& spellNonMeleeDamage, DamageEff
          m_hitMask |= PROC_HIT_BLOCK;
      if (spellNonMeleeDamage.absorb)
          m_hitMask |= PROC_HIT_ABSORB;
@@ -98354,7 +98354,7 @@ index 38b49a27c..d548c920b 100644
  }
  
  void DamageInfo::ModifyDamage(int32 amount)
-@@ -731,6 +740,26 @@ bool Unit::HasBreakableByDamageCrowdControlAura(Unit* excludeCasterChannel) cons
+@@ -732,6 +741,26 @@ bool Unit::HasBreakableByDamageCrowdControlAura(Unit* excludeCasterChannel) cons
      if (UnitAI* attackerAI = attacker ? attacker->GetAI() : nullptr)
          attackerAI->DamageDealt(victim, damage, damagetype);
  
@@ -98381,7 +98381,7 @@ index 38b49a27c..d548c920b 100644
      // Hook for OnDamage Event
      sScriptMgr->OnDamage(attacker, victim, damage);
  
-@@ -743,6 +772,11 @@ bool Unit::HasBreakableByDamageCrowdControlAura(Unit* excludeCasterChannel) cons
+@@ -744,6 +773,11 @@ bool Unit::HasBreakableByDamageCrowdControlAura(Unit* excludeCasterChannel) cons
                      controlledAI->OwnerAttackedBy(attacker);
      }
  
@@ -98393,7 +98393,7 @@ index 38b49a27c..d548c920b 100644
      if (Player* player = victim->ToPlayer())
          if (player->GetCommandStatus(CHEAT_GOD))
              return 0;
-@@ -773,6 +807,17 @@ bool Unit::HasBreakableByDamageCrowdControlAura(Unit* excludeCasterChannel) cons
+@@ -774,6 +808,17 @@ bool Unit::HasBreakableByDamageCrowdControlAura(Unit* excludeCasterChannel) cons
              }
          }
  
@@ -98411,7 +98411,7 @@ index 38b49a27c..d548c920b 100644
          // We're going to call functions which can modify content of the list during iteration over it's elements
          // Let's copy the list so we can prevent iterator invalidation
          AuraEffectList vCopyDamageCopy(victim->GetAuraEffectsByType(SPELL_AURA_SHARE_DAMAGE_PCT));
-@@ -875,13 +920,37 @@ bool Unit::HasBreakableByDamageCrowdControlAura(Unit* excludeCasterChannel) cons
+@@ -876,13 +921,37 @@ bool Unit::HasBreakableByDamageCrowdControlAura(Unit* excludeCasterChannel) cons
                  if (Battleground* bg = killer->GetBattleground())
                      bg->UpdatePlayerScore(killer, SCORE_DAMAGE_DONE, damage);
  
@@ -98449,7 +98449,7 @@ index 38b49a27c..d548c920b 100644
      else if (!victim->IsControlledByPlayer() || victim->IsVehicle())
      {
          if (!victim->ToCreature()->hasLootRecipient())
-@@ -969,6 +1038,28 @@ bool Unit::HasBreakableByDamageCrowdControlAura(Unit* excludeCasterChannel) cons
+@@ -970,6 +1039,28 @@ bool Unit::HasBreakableByDamageCrowdControlAura(Unit* excludeCasterChannel) cons
              }
          }
  
@@ -98478,7 +98478,7 @@ index 38b49a27c..d548c920b 100644
          // last damage from duel opponent
          if (duel_hasEnded)
          {
-@@ -1028,6 +1119,18 @@ void Unit::CalculateSpellDamageTaken(SpellNonMeleeDamage* damageInfo, int32 dama
+@@ -1029,6 +1120,18 @@ void Unit::CalculateSpellDamageTaken(SpellNonMeleeDamage* damageInfo, int32 dama
              case SPELL_DAMAGE_CLASS_RANGED:
              case SPELL_DAMAGE_CLASS_MELEE:
              {
@@ -98497,7 +98497,7 @@ index 38b49a27c..d548c920b 100644
                  if (crit)
                  {
                      damageInfo->HitInfo |= SPELL_HIT_TYPE_CRIT;
-@@ -1079,6 +1182,17 @@ void Unit::CalculateSpellDamageTaken(SpellNonMeleeDamage* damageInfo, int32 dama
+@@ -1080,6 +1183,17 @@ void Unit::CalculateSpellDamageTaken(SpellNonMeleeDamage* damageInfo, int32 dama
              case SPELL_DAMAGE_CLASS_NONE:
              case SPELL_DAMAGE_CLASS_MAGIC:
              {
@@ -98515,7 +98515,7 @@ index 38b49a27c..d548c920b 100644
                  // If crit add critical bonus
                  if (crit)
                  {
-@@ -1136,6 +1250,10 @@ void Unit::DealSpellDamage(SpellNonMeleeDamage const* damageInfo, bool durabilit
+@@ -1137,6 +1251,10 @@ void Unit::DealSpellDamage(SpellNonMeleeDamage const* damageInfo, bool durabilit
          return;
      }
  
@@ -98526,7 +98526,7 @@ index 38b49a27c..d548c920b 100644
      // Call default DealDamage
      CleanDamage cleanDamage(damageInfo->cleanDamage, damageInfo->absorb, BASE_ATTACK, MELEE_HIT_NORMAL);
      Unit::DealDamage(this, victim, damageInfo->damage, &cleanDamage, SPELL_DIRECT_DAMAGE, SpellSchoolMask(damageInfo->schoolMask), spellProto, durabilityLoss);
-@@ -1223,6 +1341,17 @@ void Unit::CalculateMeleeDamage(Unit* victim, CalcDamageInfo* damageInfo, Weapon
+@@ -1224,6 +1342,17 @@ void Unit::CalculateMeleeDamage(Unit* victim, CalcDamageInfo* damageInfo, Weapon
          // Script Hook For CalculateMeleeDamage -- Allow scripts to change the Damage pre class mitigation calculations
          sScriptMgr->ModifyMeleeDamage(damageInfo->Target, damageInfo->Attacker, damage);
  
@@ -98544,7 +98544,7 @@ index 38b49a27c..d548c920b 100644
          // Calculate armor reduction
          if (Unit::IsDamageReducedByArmor(SpellSchoolMask(damageInfo->Damages[i].DamageSchoolMask)))
          {
-@@ -1233,6 +1362,11 @@ void Unit::CalculateMeleeDamage(Unit* victim, CalcDamageInfo* damageInfo, Weapon
+@@ -1234,6 +1363,11 @@ void Unit::CalculateMeleeDamage(Unit* victim, CalcDamageInfo* damageInfo, Weapon
              damageInfo->Damages[i].Damage = damage;
      }
  
@@ -98556,7 +98556,7 @@ index 38b49a27c..d548c920b 100644
      damageInfo->HitOutCome = RollMeleeOutcomeAgainst(damageInfo->Target, damageInfo->AttackType);
  
      switch (damageInfo->HitOutCome)
-@@ -1500,6 +1634,9 @@ void Unit::DealMeleeDamage(CalcDamageInfo* damageInfo, bool durabilityLoss)
+@@ -1501,6 +1635,9 @@ void Unit::DealMeleeDamage(CalcDamageInfo* damageInfo, bool durabilityLoss)
      if ((damageInfo->HitOutCome == MELEE_HIT_CRIT || damageInfo->HitOutCome == MELEE_HIT_CRUSHING || damageInfo->HitOutCome == MELEE_HIT_NORMAL || damageInfo->HitOutCome == MELEE_HIT_GLANCING) &&
          GetTypeId() != TYPEID_PLAYER && !ToCreature()->IsControlledByPlayer() && !victim->HasInArc(float(M_PI), this)
          && (victim->GetTypeId() == TYPEID_PLAYER || !victim->ToCreature()->isWorldBoss())&& !victim->IsVehicle())
@@ -98566,7 +98566,7 @@ index 38b49a27c..d548c920b 100644
      {
          // 20% base chance
          float chance = 20.0f;
-@@ -1524,6 +1661,13 @@ void Unit::DealMeleeDamage(CalcDamageInfo* damageInfo, bool durabilityLoss)
+@@ -1525,6 +1662,13 @@ void Unit::DealMeleeDamage(CalcDamageInfo* damageInfo, bool durabilityLoss)
          DamageInfo dmgInfo(*damageInfo);
          ToPlayer()->CastItemCombatSpell(dmgInfo);
      }
@@ -98580,7 +98580,7 @@ index 38b49a27c..d548c920b 100644
  
      // Do effect if any damage done to target
      if (damageInfo->Damages[0].Damage + damageInfo->Damages[1].Damage)
-@@ -1647,6 +1791,15 @@ void Unit::HandleEmoteCommand(Emote emoteId)
+@@ -1648,6 +1792,15 @@ void Unit::HandleEmoteCommand(Emote emoteId)
          }
      }
  
@@ -98596,7 +98596,7 @@ index 38b49a27c..d548c920b 100644
      if (armor < 0.0f)
          armor = 0.0f;
  
-@@ -1749,6 +1902,14 @@ void Unit::HandleEmoteCommand(Emote emoteId)
+@@ -1750,6 +1903,14 @@ void Unit::HandleEmoteCommand(Emote emoteId)
              victimResistance += float(unitCaster->GetTotalAuraModifierByMiscMask(SPELL_AURA_MOD_TARGET_RESISTANCE, schoolMask));
      }
  
@@ -98611,7 +98611,7 @@ index 38b49a27c..d548c920b 100644
      // holy resistance exists in pve and comes from level difference, ignore template values
      if (schoolMask & SPELL_SCHOOL_MASK_HOLY)
          victimResistance = 0.0f;
-@@ -1900,6 +2061,10 @@ void Unit::HandleEmoteCommand(Emote emoteId)
+@@ -1901,6 +2062,10 @@ void Unit::HandleEmoteCommand(Emote emoteId)
          if (float manaMultiplier = absorbAurEff->GetSpellEffectInfo().CalcValueMultiplier(absorbAurEff->GetCaster()))
              manaReduction = int32(float(manaReduction) * manaMultiplier);
  
@@ -98622,7 +98622,7 @@ index 38b49a27c..d548c920b 100644
          int32 manaTaken = -damageInfo.GetVictim()->ModifyPower(POWER_MANA, -manaReduction);
  
          // take case when mana has ended up into account
-@@ -2197,7 +2362,28 @@ MeleeHitOutcome Unit::RollMeleeOutcomeAgainst(Unit const* victim, WeaponAttackTy
+@@ -2198,7 +2363,28 @@ MeleeHitOutcome Unit::RollMeleeOutcomeAgainst(Unit const* victim, WeaponAttackTy
      // only creatures can dodge if attacker is behind
      bool canDodge = victim->GetTypeId() != TYPEID_PLAYER || canParryOrBlock;
  
@@ -98651,7 +98651,7 @@ index 38b49a27c..d548c920b 100644
      if (victim->IsNonMeleeSpellCast(false, false, true) || victim->HasUnitState(UNIT_STATE_CONTROLLED))
      {
          canDodge = false;
-@@ -2233,6 +2419,9 @@ MeleeHitOutcome Unit::RollMeleeOutcomeAgainst(Unit const* victim, WeaponAttackTy
+@@ -2234,6 +2420,9 @@ MeleeHitOutcome Unit::RollMeleeOutcomeAgainst(Unit const* victim, WeaponAttackTy
  
      // 4. GLANCING
      // Max 40% chance to score a glancing blow against mobs of the same or higher level (only players and pets, not for ranged weapons).
@@ -98661,7 +98661,7 @@ index 38b49a27c..d548c920b 100644
      if ((GetTypeId() == TYPEID_PLAYER || IsPet()) &&
          victim->GetTypeId() != TYPEID_PLAYER && !victim->IsPet() &&
          GetLevel() <= victim->GetLevelForTarget(this))
-@@ -2588,6 +2777,10 @@ uint32 Unit::GetDefenseSkillValue(Unit const* target) const
+@@ -2589,6 +2778,10 @@ uint32 Unit::GetDefenseSkillValue(Unit const* target) const
          value += uint32(ToPlayer()->GetRatingBonusValue(CR_DEFENSE_SKILL));
          return value;
      }
@@ -98672,7 +98672,7 @@ index 38b49a27c..d548c920b 100644
      else
          return GetMaxSkillValueForLevel(target);
  }
-@@ -2610,6 +2803,14 @@ float Unit::GetUnitDodgeChance(WeaponAttackType attType, Unit const* victim) con
+@@ -2611,6 +2804,14 @@ float Unit::GetUnitDodgeChance(WeaponAttackType attType, Unit const* victim) con
          if (!victim->IsTotem())
          {
              chance = 5.0f;
@@ -98687,7 +98687,7 @@ index 38b49a27c..d548c920b 100644
              chance += victim->GetTotalAuraModifier(SPELL_AURA_MOD_DODGE_PERCENT);
  
              if (skillDiff <= 10)
-@@ -2630,6 +2831,13 @@ float Unit::GetUnitDodgeChance(WeaponAttackType attType, Unit const* victim) con
+@@ -2631,6 +2832,13 @@ float Unit::GetUnitDodgeChance(WeaponAttackType attType, Unit const* victim) con
      // Reduce dodge chance by attacker expertise rating
      if (GetTypeId() == TYPEID_PLAYER)
          chance -= ToPlayer()->GetExpertiseDodgeOrParryReduction(attType);
@@ -98701,7 +98701,7 @@ index 38b49a27c..d548c920b 100644
      else
          chance -= GetTotalAuraModifier(SPELL_AURA_MOD_EXPERTISE) / 4.0f;
      return std::max(chance, 0.0f);
-@@ -2662,6 +2870,14 @@ float Unit::GetUnitParryChance(WeaponAttackType attType, Unit const* victim) con
+@@ -2663,6 +2871,14 @@ float Unit::GetUnitParryChance(WeaponAttackType attType, Unit const* victim) con
          if (!victim->IsTotem() && !(victim->ToCreature()->GetCreatureTemplate()->flags_extra & CREATURE_FLAG_EXTRA_NO_PARRY))
          {
              chance = 5.0f;
@@ -98716,7 +98716,7 @@ index 38b49a27c..d548c920b 100644
              chance += victim->GetTotalAuraModifier(SPELL_AURA_MOD_PARRY_PERCENT);
  
              if (skillDiff <= 10)
-@@ -2676,6 +2892,13 @@ float Unit::GetUnitParryChance(WeaponAttackType attType, Unit const* victim) con
+@@ -2677,6 +2893,13 @@ float Unit::GetUnitParryChance(WeaponAttackType attType, Unit const* victim) con
      // Reduce parry chance by attacker expertise rating
      if (GetTypeId() == TYPEID_PLAYER)
          chance -= ToPlayer()->GetExpertiseDodgeOrParryReduction(attType);
@@ -98730,7 +98730,7 @@ index 38b49a27c..d548c920b 100644
      else
          chance -= GetTotalAuraModifier(SPELL_AURA_MOD_EXPERTISE) / 4.0f;
      return std::max(chance, 0.0f);
-@@ -2688,6 +2911,11 @@ float Unit::GetUnitMissChance() const
+@@ -2689,6 +2912,11 @@ float Unit::GetUnitMissChance() const
      if (Player const* player = ToPlayer())
          miss_chance += player->GetMissPercentageFromDefense();
  
@@ -98742,7 +98742,7 @@ index 38b49a27c..d548c920b 100644
      return miss_chance;
  }
  
-@@ -2716,6 +2944,10 @@ float Unit::GetUnitBlockChance(WeaponAttackType attType, Unit const* victim) con
+@@ -2717,6 +2945,10 @@ float Unit::GetUnitBlockChance(WeaponAttackType attType, Unit const* victim) con
          if (!victim->IsTotem() && !(victim->ToCreature()->GetCreatureTemplate()->flags_extra & CREATURE_FLAG_EXTRA_NO_BLOCK))
          {
              chance = 5.0f;
@@ -98753,7 +98753,7 @@ index 38b49a27c..d548c920b 100644
              chance += victim->GetTotalAuraModifier(SPELL_AURA_MOD_BLOCK_PERCENT);
  
              if (skillDiff <= 10)
-@@ -2756,6 +2988,10 @@ float Unit::GetUnitCriticalChanceDone(WeaponAttackType attackType) const
+@@ -2757,6 +2989,10 @@ float Unit::GetUnitCriticalChanceDone(WeaponAttackType attackType) const
          if (!(ToCreature()->GetCreatureTemplate()->flags_extra & CREATURE_FLAG_EXTRA_NO_CRIT))
          {
              chance = 5.0f;
@@ -98764,7 +98764,7 @@ index 38b49a27c..d548c920b 100644
              chance += GetTotalAuraModifier(SPELL_AURA_MOD_WEAPON_CRIT_PERCENT);
              chance += GetTotalAuraModifier(SPELL_AURA_MOD_CRIT_PCT);
          }
-@@ -3058,6 +3294,11 @@ void Unit::InterruptSpell(CurrentSpellTypes spellType, bool withDelayed, bool wi
+@@ -3059,6 +3295,11 @@ void Unit::InterruptSpell(CurrentSpellTypes spellType, bool withDelayed, bool wi
              if (GetTypeId() == TYPEID_PLAYER)
                  ToPlayer()->SendAutoRepeatCancel(this);
  
@@ -98776,7 +98776,7 @@ index 38b49a27c..d548c920b 100644
          if (spell->getState() != SPELL_STATE_FINISHED)
              spell->cancel(result, resultOther);
          else
-@@ -3858,6 +4099,11 @@ void Unit::RemoveAurasDueToSpellByDispel(uint32 spellId, uint32 dispellerSpellId
+@@ -3859,6 +4100,11 @@ void Unit::RemoveAurasDueToSpellByDispel(uint32 spellId, uint32 dispellerSpellId
              // Call AfterDispel hook on AuraScript
              aura->CallScriptAfterDispel(&dispelInfo);
  
@@ -98788,7 +98788,7 @@ index 38b49a27c..d548c920b 100644
              return;
          }
          else
-@@ -5113,6 +5359,23 @@ std::vector<GameObject*> Unit::GetGameObjects(uint32 spellId) const
+@@ -5114,6 +5360,23 @@ std::vector<GameObject*> Unit::GetGameObjects(uint32 spellId) const
      return gameobjects;
  }
  
@@ -98812,7 +98812,7 @@ index 38b49a27c..d548c920b 100644
  void Unit::AddGameObject(GameObject* gameObj)
  {
      if (!gameObj || !gameObj->GetOwnerGUID().IsEmpty())
-@@ -5371,6 +5634,22 @@ void Unit::SetPowerType(Powers new_powertype, bool sendUpdate/* = true*/)
+@@ -5372,6 +5635,22 @@ void Unit::SetPowerType(Powers new_powertype, bool sendUpdate/* = true*/)
                  owner->ToPlayer()->SetGroupUpdateFlag(GROUP_UPDATE_FLAG_PET_POWER_TYPE);
          }
      }
@@ -98835,7 +98835,7 @@ index 38b49a27c..d548c920b 100644
  
      // Update max power
      UpdateMaxPower(new_powertype);
-@@ -5554,6 +5833,9 @@ bool Unit::Attack(Unit* victim, bool meleeAttack)
+@@ -5555,6 +5834,9 @@ bool Unit::Attack(Unit* victim, bool meleeAttack)
      //    ToCreature()->SetCombatStartPosition(GetPositionX(), GetPositionY(), GetPositionZ());
  
      if (creature && !IsControlledByPlayer())
@@ -98845,7 +98845,7 @@ index 38b49a27c..d548c920b 100644
      {
          EngageWithTarget(victim); // ensure that anything we're attacking has threat
  
-@@ -5655,6 +5937,19 @@ void Unit::CombatStopWithPets(bool includingCast)
+@@ -5656,6 +5938,19 @@ void Unit::CombatStopWithPets(bool includingCast)
  
      for (Unit* minion : m_Controlled)
          minion->CombatStop(includingCast);
@@ -98865,7 +98865,7 @@ index 38b49a27c..d548c920b 100644
  }
  
  bool Unit::isAttackingPlayer() const
-@@ -5680,6 +5975,10 @@ void Unit::RemoveAllAttackers()
+@@ -5681,6 +5976,10 @@ void Unit::RemoveAllAttackers()
      while (!m_attackers.empty())
      {
          AttackerSet::iterator iter = m_attackers.begin();
@@ -98876,7 +98876,7 @@ index 38b49a27c..d548c920b 100644
          if (!(*iter)->AttackStop())
          {
              TC_LOG_ERROR("entities.unit", "WORLD: Unit has an attacker that isn't attacking it!");
-@@ -5813,6 +6112,10 @@ Player* Unit::GetControllingPlayer() const
+@@ -5814,6 +6113,10 @@ Player* Unit::GetControllingPlayer() const
              return master->GetControllingPlayer();
          return nullptr;
      }
@@ -98887,7 +98887,7 @@ index 38b49a27c..d548c920b 100644
      else
          return const_cast<Player*>(ToPlayer());
  }
-@@ -6137,6 +6440,14 @@ void Unit::SetCharm(Unit* charm, bool apply)
+@@ -6138,6 +6441,14 @@ void Unit::SetCharm(Unit* charm, bool apply)
  
              player->UpdateAchievementCriteria(ACHIEVEMENT_CRITERIA_TYPE_HIGHEST_HEAL_CAST, addhealth);
          }
@@ -98902,7 +98902,7 @@ index 38b49a27c..d548c920b 100644
      }
  
      if (Player* player = victim->ToPlayer())
-@@ -6252,13 +6563,23 @@ Unit* Unit::GetNextRandomRaidMemberOrPet(float radius)
+@@ -6253,13 +6564,23 @@ Unit* Unit::GetNextRandomRaidMemberOrPet(float radius)
      else if (GetTypeId() == TYPEID_UNIT && IsPet())
          player = GetOwner()->ToPlayer();
  
@@ -98926,7 +98926,7 @@ index 38b49a27c..d548c920b 100644
          if (player != this)
              return IsWithinDistInMap(player, radius) ? player : nullptr;
          Unit* pet = GetGuardianPet();
-@@ -6286,6 +6607,17 @@ Unit* Unit::GetNextRandomRaidMemberOrPet(float radius)
+@@ -6287,6 +6608,17 @@ Unit* Unit::GetNextRandomRaidMemberOrPet(float radius)
                  nearMembers.push_back(pet);
          }
  
@@ -98944,7 +98944,7 @@ index 38b49a27c..d548c920b 100644
      if (nearMembers.empty())
          return nullptr;
  
-@@ -6380,7 +6712,13 @@ void Unit::SendEnergizeSpellLog(Unit* victim, uint32 spellId, int32 damage, Powe
+@@ -6381,7 +6713,13 @@ void Unit::SendEnergizeSpellLog(Unit* victim, uint32 spellId, int32 damage, Powe
  void Unit::EnergizeBySpell(Unit* victim, uint32 spellId, int32 damage, Powers powerType)
  {
      if (SpellInfo const* info = sSpellMgr->GetSpellInfo(spellId))
@@ -98958,7 +98958,7 @@ index 38b49a27c..d548c920b 100644
  }
  
  void Unit::EnergizeBySpell(Unit* victim, SpellInfo const* spellInfo, int32 damage, Powers powerType)
-@@ -6551,6 +6889,11 @@ float Unit::SpellDamagePctDone(Unit* victim, SpellInfo const* spellProto, Damage
+@@ -6552,6 +6890,11 @@ float Unit::SpellDamagePctDone(Unit* victim, SpellInfo const* spellProto, Damage
      // Done total percent damage auras
      float DoneTotalMod = 1.0f;
  
@@ -98970,7 +98970,7 @@ index 38b49a27c..d548c920b 100644
      // Pet damage?
      if (GetTypeId() == TYPEID_UNIT && !IsPet())
          DoneTotalMod *= ToCreature()->GetSpellDamageMod(ToCreature()->GetCreatureTemplate()->rank);
-@@ -6892,6 +7235,11 @@ uint32 Unit::SpellDamageBonusTaken(Unit* caster, SpellInfo const* spellProto, ui
+@@ -6893,6 +7236,11 @@ uint32 Unit::SpellDamageBonusTaken(Unit* caster, SpellInfo const* spellProto, ui
          // multiplicative bonus, for example Dispersion + Shadowform (0.10*0.85=0.085)
          TakenTotalMod *= GetTotalAuraMultiplierByMiscMask(SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN, spellProto->GetSchoolMask());
  
@@ -98982,7 +98982,7 @@ index 38b49a27c..d548c920b 100644
          // From caster spells
          if (caster)
          {
-@@ -6928,6 +7276,11 @@ int32 Unit::SpellBaseDamageBonusDone(SpellSchoolMask schoolMask) const
+@@ -6929,6 +7277,11 @@ int32 Unit::SpellBaseDamageBonusDone(SpellSchoolMask schoolMask) const
  {
      int32 DoneAdvertisedBenefit = GetTotalAuraModifierByMiscMask(SPELL_AURA_MOD_DAMAGE_DONE, schoolMask);
  
@@ -98994,7 +98994,7 @@ index 38b49a27c..d548c920b 100644
      if (GetTypeId() == TYPEID_PLAYER)
      {
          // Base value
-@@ -6956,6 +7309,9 @@ float Unit::SpellCritChanceDone(SpellInfo const* spellInfo, SpellSchoolMask scho
+@@ -6957,6 +7310,9 @@ float Unit::SpellCritChanceDone(SpellInfo const* spellInfo, SpellSchoolMask scho
  {
      //! Mobs can't crit with spells. (Except player controlled)
      if (GetTypeId() == TYPEID_UNIT && !GetSpellModOwner())
@@ -99004,7 +99004,7 @@ index 38b49a27c..d548c920b 100644
          return 0.0f;
  
      // not critting spell
-@@ -7191,6 +7547,11 @@ float Unit::SpellCritChanceTaken(Unit const* caster, SpellInfo const* spellInfo,
+@@ -7192,6 +7548,11 @@ float Unit::SpellCritChanceTaken(Unit const* caster, SpellInfo const* spellInfo,
          });
      }
  
@@ -99016,7 +99016,7 @@ index 38b49a27c..d548c920b 100644
      return std::max(crit_chance, 0.0f);
  }
  
-@@ -7412,6 +7773,11 @@ uint32 Unit::SpellHealingBonusDone(Unit* victim, SpellInfo const* spellProto, ui
+@@ -7413,6 +7774,11 @@ uint32 Unit::SpellHealingBonusDone(Unit* victim, SpellInfo const* spellProto, ui
      if (Player* modOwner = GetSpellModOwner())
          modOwner->ApplySpellMod(spellProto->Id, damagetype == DOT ? SPELLMOD_DOT : SPELLMOD_DAMAGE, heal);
  
@@ -99028,7 +99028,7 @@ index 38b49a27c..d548c920b 100644
      return uint32(std::max(heal, 0.0f));
  }
  
-@@ -7552,6 +7918,11 @@ int32 Unit::SpellBaseHealingBonusDone(SpellSchoolMask schoolMask) const
+@@ -7553,6 +7919,11 @@ int32 Unit::SpellBaseHealingBonusDone(SpellSchoolMask schoolMask) const
          return false;
      });
  
@@ -99040,7 +99040,7 @@ index 38b49a27c..d548c920b 100644
      // Healing bonus of spirit, intellect and strength
      if (GetTypeId() == TYPEID_PLAYER)
      {
-@@ -7994,6 +8365,11 @@ uint32 Unit::MeleeDamageBonusTaken(Unit* attacker, uint32 pdamage, WeaponAttackT
+@@ -7995,6 +8366,11 @@ uint32 Unit::MeleeDamageBonusTaken(Unit* attacker, uint32 pdamage, WeaponAttackT
      // ..taken
      TakenTotalMod *= GetTotalAuraMultiplierByMiscMask(SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN, attacker->GetMeleeDamageSchoolMask());
  
@@ -99052,7 +99052,7 @@ index 38b49a27c..d548c920b 100644
      // .. taken pct (special attacks)
      if (spellProto)
      {
-@@ -8128,6 +8504,25 @@ void Unit::Mount(uint32 mount, uint32 VehicleId, uint32 creatureEntry)
+@@ -8129,6 +8505,25 @@ void Unit::Mount(uint32 mount, uint32 VehicleId, uint32 creatureEntry)
  
      SetUnitFlag(UNIT_FLAG_MOUNT);
  
@@ -99078,7 +99078,7 @@ index 38b49a27c..d548c920b 100644
      if (Player* player = ToPlayer())
      {
          // mount as a vehicle
-@@ -8187,6 +8582,19 @@ void Unit::Dismount()
+@@ -8174,6 +8569,19 @@ void Unit::Dismount()
      SendMessageToSet(&data, true);
  
      // dismount as a vehicle
@@ -99097,8 +99097,8 @@ index 38b49a27c..d548c920b 100644
 +    //end npcbot
      if (GetTypeId() == TYPEID_PLAYER && GetVehicleKit())
      {
-         // Send other players that we are no longer a vehicle
-@@ -8268,6 +8676,14 @@ void Unit::SetImmuneToPC(bool apply, bool keepCombat)
+         // Remove vehicle from player
+@@ -8250,6 +8658,14 @@ void Unit::SetImmuneToPC(bool apply, bool keepCombat)
              for (auto const& pair : m_combatManager.GetPvPCombatRefs())
                  if (pair.second->GetOther(this)->HasUnitFlag(UNIT_FLAG_PLAYER_CONTROLLED))
                      toEnd.push_back(pair.second);
@@ -99113,7 +99113,7 @@ index 38b49a27c..d548c920b 100644
              for (CombatReference* ref : toEnd)
                  ref->EndCombat();
          }
-@@ -8291,6 +8707,9 @@ void Unit::SetImmuneToNPC(bool apply, bool keepCombat)
+@@ -8273,6 +8689,9 @@ void Unit::SetImmuneToNPC(bool apply, bool keepCombat)
              for (auto const& pair : m_combatManager.GetPvPCombatRefs())
                  if (!pair.second->GetOther(this)->HasUnitFlag(UNIT_FLAG_PLAYER_CONTROLLED))
                      toEnd.push_back(pair.second);
@@ -99123,7 +99123,7 @@ index 38b49a27c..d548c920b 100644
              for (CombatReference* ref : toEnd)
                  ref->EndCombat();
          }
-@@ -8431,6 +8850,11 @@ bool Unit::IsAlwaysVisibleFor(WorldObject const* seer) const
+@@ -8413,6 +8832,11 @@ bool Unit::IsAlwaysVisibleFor(WorldObject const* seer) const
                  if (ownerPlayer->IsGroupVisibleFor(seerPlayer))
                      return true;
  
@@ -99135,7 +99135,7 @@ index 38b49a27c..d548c920b 100644
      return false;
  }
  
-@@ -8584,6 +9008,20 @@ void Unit::UpdateSpeed(UnitMoveType mtype)
+@@ -8566,6 +8990,20 @@ void Unit::UpdateSpeed(UnitMoveType mtype)
                  }
              }
          }
@@ -99156,7 +99156,7 @@ index 38b49a27c..d548c920b 100644
      }
  
      // Apply strongest slow aura mod to speed
-@@ -8748,7 +9186,45 @@ void Unit::AtTargetAttacked(Unit* target, bool canInitialAggro)
+@@ -8730,7 +9168,45 @@ void Unit::AtTargetAttacked(Unit* target, bool canInitialAggro)
          myPlayerOwner->UpdatePvP(true);
          myPlayerOwner->SetContestedPvP(targetPlayerOwner);
          myPlayerOwner->RemoveAurasWithInterruptFlags(AURA_INTERRUPT_FLAG_ENTER_PVP_COMBAT);
@@ -99171,7 +99171,7 @@ index 38b49a27c..d548c920b 100644
 +            }
 +        }
 +        //end npcbot
-+    }
+     }
 +    //npcbot: init contested PvP for free bots
 +    else if (!myPlayerOwner && IsNPCBotOrPet() && (target->IsNPCBotOrPet() || targetPlayerOwner))
 +    {
@@ -99197,12 +99197,12 @@ index 38b49a27c..d548c920b 100644
 +                bot->RemoveAurasWithInterruptFlags(AURA_INTERRUPT_FLAG_ENTER_PVP_COMBAT);
 +            }
 +        }
-     }
++    }
 +    //end npcbot
  }
  
  void Unit::UpdatePetCombatState()
-@@ -8815,6 +9291,12 @@ bool Unit::ApplyDiminishingToDuration(SpellInfo const* auraSpellInfo, bool trigg
+@@ -8797,6 +9273,12 @@ bool Unit::ApplyDiminishingToDuration(SpellInfo const* auraSpellInfo, bool trigg
  
          if (target->IsAffectedByDiminishingReturns() && source->GetTypeId() == TYPEID_PLAYER)
              duration = limitDuration;
@@ -99215,7 +99215,7 @@ index 38b49a27c..d548c920b 100644
      }
  
      float mod = 1.0f;
-@@ -8891,6 +9373,17 @@ uint32 Unit::GetCreatureType() const
+@@ -8873,6 +9355,17 @@ uint32 Unit::GetCreatureType() const
              return raceEntry->CreatureType;
          }
      }
@@ -99233,7 +99233,7 @@ index 38b49a27c..d548c920b 100644
      else
          return ToCreature()->GetCreatureTemplate()->type;
  }
-@@ -9314,6 +9807,11 @@ float Unit::GetWeaponDamageRange(WeaponAttackType attType, WeaponDamageRange typ
+@@ -9296,6 +9789,11 @@ float Unit::GetWeaponDamageRange(WeaponAttackType attType, WeaponDamageRange typ
  
  bool Unit::CanFreeMove() const
  {
@@ -99245,7 +99245,7 @@ index 38b49a27c..d548c920b 100644
      return !HasUnitState(UNIT_STATE_CONFUSED | UNIT_STATE_FLEEING | UNIT_STATE_IN_FLIGHT |
          UNIT_STATE_ROOT | UNIT_STATE_STUNNED | UNIT_STATE_DISTRACTED);
  }
-@@ -9333,6 +9831,13 @@ void Unit::SetLevel(uint8 lvl, bool sendUpdate/* = true*/)
+@@ -9315,6 +9813,13 @@ void Unit::SetLevel(uint8 lvl, bool sendUpdate/* = true*/)
  
          sCharacterCache->UpdateCharacterLevel(GetGUID(), lvl);
      }
@@ -99259,7 +99259,7 @@ index 38b49a27c..d548c920b 100644
  }
  
  void Unit::SetHealth(uint32 val)
-@@ -9365,6 +9870,22 @@ void Unit::SetHealth(uint32 val)
+@@ -9347,6 +9852,22 @@ void Unit::SetHealth(uint32 val)
                  owner->ToPlayer()->SetGroupUpdateFlag(GROUP_UPDATE_FLAG_PET_CUR_HP);
          }
      }
@@ -99282,7 +99282,7 @@ index 38b49a27c..d548c920b 100644
  }
  
  void Unit::SetMaxHealth(uint32 val)
-@@ -9390,6 +9911,22 @@ void Unit::SetMaxHealth(uint32 val)
+@@ -9372,6 +9893,22 @@ void Unit::SetMaxHealth(uint32 val)
                  owner->ToPlayer()->SetGroupUpdateFlag(GROUP_UPDATE_FLAG_PET_MAX_HP);
          }
      }
@@ -99305,7 +99305,7 @@ index 38b49a27c..d548c920b 100644
  
      if (val < health)
          SetHealth(val);
-@@ -9434,6 +9971,22 @@ void Unit::SetPower(Powers power, uint32 val, bool withPowerUpdate /*= true*/, b
+@@ -9416,6 +9953,22 @@ void Unit::SetPower(Powers power, uint32 val, bool withPowerUpdate /*= true*/, b
          if (pet->getPetType() == HUNTER_PET && power == POWER_HAPPINESS)
              pet->UpdateDamagePhysical(BASE_ATTACK);
      }
@@ -99328,7 +99328,7 @@ index 38b49a27c..d548c920b 100644
  }
  
  void Unit::SetMaxPower(Powers power, uint32 val)
-@@ -9456,6 +10009,22 @@ void Unit::SetMaxPower(Powers power, uint32 val)
+@@ -9438,6 +9991,22 @@ void Unit::SetMaxPower(Powers power, uint32 val)
                  owner->ToPlayer()->SetGroupUpdateFlag(GROUP_UPDATE_FLAG_PET_MAX_POWER);
          }
      }
@@ -99351,7 +99351,7 @@ index 38b49a27c..d548c920b 100644
  
      if (val < cur_power)
          SetPower(power, val);
-@@ -9655,6 +10224,14 @@ void Unit::CleanupBeforeRemoveFromMap(bool finalCleanup)
+@@ -9642,6 +10211,14 @@ void Unit::CleanupBeforeRemoveFromMap(bool finalCleanup)
  
  void Unit::CleanupsBeforeDelete(bool finalCleanup)
  {
@@ -99366,7 +99366,7 @@ index 38b49a27c..d548c920b 100644
      CleanupBeforeRemoveFromMap(finalCleanup);
  
      WorldObject::CleanupsBeforeDelete(finalCleanup);
-@@ -10113,6 +10690,13 @@ void Unit::ProcSkillsAndReactives(bool isVictim, Unit* procTarget, uint32 typeMa
+@@ -10100,6 +10677,13 @@ void Unit::ProcSkillsAndReactives(bool isVictim, Unit* procTarget, uint32 typeMa
                      ModifyAuraState(AURA_STATE_DEFENSE, true);
                      StartReactiveTimer(REACTIVE_DEFENSE);
                  }
@@ -99380,7 +99380,7 @@ index 38b49a27c..d548c920b 100644
              }
              else // For attacker
              {
-@@ -10127,6 +10711,15 @@ void Unit::ProcSkillsAndReactives(bool isVictim, Unit* procTarget, uint32 typeMa
+@@ -10114,6 +10698,15 @@ void Unit::ProcSkillsAndReactives(bool isVictim, Unit* procTarget, uint32 typeMa
                      AddComboPoints(procTarget, 1);
                      StartReactiveTimer(REACTIVE_WOLVERINE_BITE);
                  }
@@ -99396,7 +99396,7 @@ index 38b49a27c..d548c920b 100644
              }
          }
      }
-@@ -10487,6 +11080,13 @@ void Unit::SendComboPoints()
+@@ -10474,6 +11067,13 @@ void Unit::SendComboPoints()
      Player* owner = nullptr;
      if (ownerGuid.IsPlayer())
          owner = ObjectAccessor::GetPlayer(*this, ownerGuid);
@@ -99410,7 +99410,7 @@ index 38b49a27c..d548c920b 100644
      if (movingMe || owner)
      {
          WorldPacket data;
-@@ -10507,6 +11107,32 @@ void Unit::ClearComboPointHolders()
+@@ -10494,6 +11094,32 @@ void Unit::ClearComboPointHolders()
          (*m_ComboPointHolders.begin())->ClearComboPoints(); // this also removes it from m_comboPointHolders
  }
  
@@ -99443,7 +99443,7 @@ index 38b49a27c..d548c920b 100644
  void Unit::ClearAllReactives()
  {
      for (uint8 i = 0; i < MAX_REACTIVE; ++i)
-@@ -10631,6 +11257,9 @@ uint32 Unit::GetCastingTimeForBonus(SpellInfo const* spellProto, DamageEffectTyp
+@@ -10618,6 +11244,9 @@ uint32 Unit::GetCastingTimeForBonus(SpellInfo const* spellProto, DamageEffectTyp
  {
      // Not apply this to creature cast spells with casttime == 0
      if (CastingTime == 0 && GetTypeId() == TYPEID_UNIT && !IsPet())
@@ -99453,7 +99453,7 @@ index 38b49a27c..d548c920b 100644
          return 3500;
  
      if (CastingTime > 7000) CastingTime = 7000;
-@@ -10744,6 +11373,28 @@ void Unit::UpdateAuraForGroup(uint8 slot)
+@@ -10731,6 +11360,28 @@ void Unit::UpdateAuraForGroup(uint8 slot)
              }
          }
      }
@@ -99482,7 +99482,7 @@ index 38b49a27c..d548c920b 100644
  }
  
  void Unit::SetCantProc(bool apply)
-@@ -10911,6 +11562,11 @@ bool Unit::InitTamedPet(Pet* pet, uint8 level, uint32 spell_id)
+@@ -10898,6 +11549,11 @@ bool Unit::InitTamedPet(Pet* pet, uint8 level, uint32 spell_id)
  
      // find player: owner of controlled `this` or `this` itself maybe
      Player* player = nullptr;
@@ -99494,7 +99494,7 @@ index 38b49a27c..d548c920b 100644
      if (attacker)
          player = attacker->GetCharmerOrOwnerPlayerOrPlayerItself();
  
-@@ -11009,6 +11665,11 @@ bool Unit::InitTamedPet(Pet* pet, uint8 level, uint32 spell_id)
+@@ -10996,6 +11652,11 @@ bool Unit::InitTamedPet(Pet* pet, uint8 level, uint32 spell_id)
              if (creature->GetLootMode() > 0)
                  loot->generateMoneyLoot(creature->GetCreatureTemplate()->mingold, creature->GetCreatureTemplate()->maxgold);
  
@@ -99506,7 +99506,7 @@ index 38b49a27c..d548c920b 100644
              if (group)
              {
                  if (hasLooterGuid)
-@@ -11025,6 +11686,11 @@ bool Unit::InitTamedPet(Pet* pet, uint8 level, uint32 spell_id)
+@@ -11012,6 +11673,11 @@ bool Unit::InitTamedPet(Pet* pet, uint8 level, uint32 spell_id)
          player->RewardPlayerAndGroupAtKill(victim, false);
      }
  
@@ -99518,7 +99518,7 @@ index 38b49a27c..d548c920b 100644
      // Do KILL and KILLED procs. KILL proc is called only for the unit who landed the killing blow (and its owner - for pets and totems) regardless of who tapped the victim
      if (attacker && (attacker->IsPet() || attacker->IsTotem()))
      {
-@@ -11092,6 +11758,12 @@ bool Unit::InitTamedPet(Pet* pet, uint8 level, uint32 spell_id)
+@@ -11079,6 +11745,12 @@ bool Unit::InitTamedPet(Pet* pet, uint8 level, uint32 spell_id)
          // at original death (not at SpiritOfRedemtionTalent timeout)
          plrVictim->SetPvPDeath(player != nullptr);
  
@@ -99531,7 +99531,7 @@ index 38b49a27c..d548c920b 100644
          // only if not player and not controlled by player pet. And not at BG
          if ((durabilityLoss && !player && !victim->ToPlayer()->InBattleground()) || (player && sWorld->getBoolConfig(CONFIG_DURABILITY_LOSS_IN_PVP)))
          {
-@@ -11123,6 +11795,15 @@ bool Unit::InitTamedPet(Pet* pet, uint8 level, uint32 spell_id)
+@@ -11110,6 +11782,15 @@ bool Unit::InitTamedPet(Pet* pet, uint8 level, uint32 spell_id)
              // must be after setDeathState which resets dynamic flags
              if (!creature->loot.isLooted())
                  creature->SetDynamicFlag(UNIT_DYNFLAG_LOOTABLE);
@@ -99547,7 +99547,7 @@ index 38b49a27c..d548c920b 100644
              else
                  creature->AllLootRemovedFromCorpse();
          }
-@@ -11194,6 +11875,10 @@ bool Unit::InitTamedPet(Pet* pet, uint8 level, uint32 spell_id)
+@@ -11181,6 +11862,10 @@ bool Unit::InitTamedPet(Pet* pet, uint8 level, uint32 spell_id)
          {
              if (Player* playerVictim = victim->ToPlayer())
                  bg->HandleKillPlayer(playerVictim, player);
@@ -99558,7 +99558,7 @@ index 38b49a27c..d548c920b 100644
              else
                  bg->HandleKillUnit(victim->ToCreature(), player);
          }
-@@ -11222,6 +11907,14 @@ bool Unit::InitTamedPet(Pet* pet, uint8 level, uint32 spell_id)
+@@ -11209,6 +11894,14 @@ bool Unit::InitTamedPet(Pet* pet, uint8 level, uint32 spell_id)
          {
              if (Player* killed = victim->ToPlayer())
                  sScriptMgr->OnPlayerKilledByCreature(killerCre, killed);
@@ -99573,7 +99573,7 @@ index 38b49a27c..d548c920b 100644
          }
      }
  }
-@@ -11859,6 +12552,17 @@ bool Unit::IsInPartyWith(Unit const* unit) const
+@@ -11869,6 +12562,17 @@ bool Unit::IsInPartyWith(Unit const* unit) const
          (u1->GetTypeId() == TYPEID_PLAYER && u2->GetTypeId() == TYPEID_UNIT && u2->ToCreature()->GetCreatureTemplate()->type_flags & CREATURE_TYPE_FLAG_TREAT_AS_RAID_UNIT))
          return true;
  
@@ -99591,7 +99591,7 @@ index 38b49a27c..d548c920b 100644
      return u1->GetTypeId() == TYPEID_UNIT && u2->GetTypeId() == TYPEID_UNIT && u1->GetFaction() == u2->GetFaction();
  }
  
-@@ -11877,6 +12581,16 @@ bool Unit::IsInRaidWith(Unit const* unit) const
+@@ -11887,6 +12591,16 @@ bool Unit::IsInRaidWith(Unit const* unit) const
      else if ((u2->GetTypeId() == TYPEID_PLAYER && u1->GetTypeId() == TYPEID_UNIT && u1->ToCreature()->GetCreatureTemplate()->type_flags & CREATURE_TYPE_FLAG_TREAT_AS_RAID_UNIT) ||
              (u1->GetTypeId() == TYPEID_PLAYER && u2->GetTypeId() == TYPEID_UNIT && u2->ToCreature()->GetCreatureTemplate()->type_flags & CREATURE_TYPE_FLAG_TREAT_AS_RAID_UNIT))
          return true;
@@ -99608,7 +99608,7 @@ index 38b49a27c..d548c920b 100644
  
      return u1->GetTypeId() == TYPEID_UNIT && u2->GetTypeId() == TYPEID_UNIT && u1->GetFaction() == u2->GetFaction();
  }
-@@ -11888,9 +12602,21 @@ void Unit::GetPartyMembers(std::list<Unit*> &TagUnitMap)
+@@ -11898,9 +12612,21 @@ void Unit::GetPartyMembers(std::list<Unit*> &TagUnitMap)
      if (owner->GetTypeId() == TYPEID_PLAYER)
          group = owner->ToPlayer()->GetGroup();
  
@@ -99630,7 +99630,7 @@ index 38b49a27c..d548c920b 100644
  
          for (GroupReference* itr = group->GetFirstMember(); itr != nullptr; itr = itr->next())
          {
-@@ -11907,6 +12633,14 @@ void Unit::GetPartyMembers(std::list<Unit*> &TagUnitMap)
+@@ -11917,6 +12643,14 @@ void Unit::GetPartyMembers(std::list<Unit*> &TagUnitMap)
                          TagUnitMap.push_back(pet);
              }
          }
@@ -99645,7 +99645,7 @@ index 38b49a27c..d548c920b 100644
      }
      else
      {
-@@ -11915,6 +12649,18 @@ void Unit::GetPartyMembers(std::list<Unit*> &TagUnitMap)
+@@ -11925,6 +12659,18 @@ void Unit::GetPartyMembers(std::list<Unit*> &TagUnitMap)
          if (Guardian* pet = owner->GetGuardianPet())
              if ((pet == this || IsInMap(pet)) && pet->IsAlive())
                  TagUnitMap.push_back(pet);
@@ -99664,7 +99664,7 @@ index 38b49a27c..d548c920b 100644
      }
  }
  
-@@ -11943,6 +12689,10 @@ Aura* Unit::AddAura(uint32 spellId, Unit* target)
+@@ -11953,6 +12699,10 @@ Aura* Unit::AddAura(uint32 spellId, Unit* target)
      if (!spellInfo)
          return nullptr;
  
@@ -99675,7 +99675,7 @@ index 38b49a27c..d548c920b 100644
      return AddAura(spellInfo, MAX_EFFECT_MASK, target);
  }
  
-@@ -11999,6 +12749,11 @@ void Unit::SendPlaySpellVisualKit(uint32 id, uint32 type) const
+@@ -12009,6 +12759,11 @@ void Unit::SendPlaySpellVisualKit(uint32 id, uint32 type) const
  
  bool Unit::CanApplyResilience() const
  {
@@ -99687,7 +99687,7 @@ index 38b49a27c..d548c920b 100644
      return !IsVehicle() && GetOwnerGUID().IsPlayer();
  }
  
-@@ -12075,12 +12830,27 @@ int32 Unit::CalculateAOEAvoidance(int32 damage, uint32 schoolMask, ObjectGuid co
+@@ -12085,12 +12840,27 @@ int32 Unit::CalculateAOEAvoidance(int32 damage, uint32 schoolMask, ObjectGuid co
  float Unit::MeleeSpellMissChance(Unit const* victim, WeaponAttackType attType, int32 skillDiff, uint32 spellId) const
  {
      SpellInfo const* spellInfo = spellId ? sSpellMgr->GetSpellInfo(spellId) : nullptr;
@@ -99715,7 +99715,7 @@ index 38b49a27c..d548c920b 100644
      // Check if dual wielding, add additional miss penalty - when mainhand has on next swing spell, offhand doesnt suffer penalty
      if (!spellId && haveOffhandWeapon() && attType != RANGED_ATTACK && !m_currentSpells[CURRENT_MELEE_SPELL])
          missChance += 19.0f;
-@@ -12137,6 +12907,11 @@ void Unit::SetPhaseMask(uint32 newPhaseMask, bool update)
+@@ -12147,6 +12917,11 @@ void Unit::SetPhaseMask(uint32 newPhaseMask, bool update)
              if ((*itr)->GetTypeId() == TYPEID_UNIT)
                  (*itr)->SetPhaseMask(newPhaseMask, true);
  
@@ -99727,7 +99727,7 @@ index 38b49a27c..d548c920b 100644
          for (uint8 i = 0; i < MAX_SUMMON_SLOT; ++i)
              if (!m_SummonSlot[i].IsEmpty())
                  if (Creature* summon = GetMap()->GetCreature(m_SummonSlot[i]))
-@@ -12195,6 +12970,10 @@ float Unit::GetCombatRatingReduction(CombatRating cr) const
+@@ -12205,6 +12980,10 @@ float Unit::GetCombatRatingReduction(CombatRating cr) const
  {
      if (Player const* player = ToPlayer())
          return player->GetRatingBonusValue(cr);
@@ -99738,7 +99738,7 @@ index 38b49a27c..d548c920b 100644
      // Player's pet get resilience from owner
      else if (IsPet() && GetOwner())
          if (Player* owner = GetOwner()->ToPlayer())
-@@ -12400,6 +13179,183 @@ uint32 Unit::GetModelForForm(ShapeshiftForm form, uint32 spellId) const
+@@ -12410,6 +13189,183 @@ uint32 Unit::GetModelForForm(ShapeshiftForm form, uint32 spellId) const
                  break;
          }
      }
@@ -99922,7 +99922,7 @@ index 38b49a27c..d548c920b 100644
  
      uint32 modelid = 0;
      SpellShapeshiftFormEntry const* formEntry = sSpellShapeshiftFormStore.LookupEntry(form);
-@@ -12896,6 +13852,11 @@ bool Unit::UpdatePosition(float x, float y, float z, float orientation, bool tel
+@@ -12906,6 +13862,11 @@ bool Unit::UpdatePosition(float x, float y, float z, float orientation, bool tel
  
      UpdatePositionData();
  
@@ -99934,7 +99934,7 @@ index 38b49a27c..d548c920b 100644
      _positionUpdateInfo.Relocated = relocated;
      _positionUpdateInfo.Turned = turn;
  
-@@ -13086,6 +14047,19 @@ void Unit::StopAttackFaction(uint32 faction_id)
+@@ -13096,6 +14057,19 @@ void Unit::StopAttackFaction(uint32 faction_id)
  
      for (Unit* minion : m_Controlled)
          minion->StopAttackFaction(faction_id);
@@ -99954,7 +99954,7 @@ index 38b49a27c..d548c920b 100644
  }
  
  void Unit::OutDebugInfo() const
-@@ -13569,6 +14543,10 @@ void Unit::BuildValuesUpdate(uint8 updateType, ByteBuffer* data, Player const* t
+@@ -13634,6 +14608,10 @@ void Unit::BuildValuesUpdate(uint8 updateType, ByteBuffer* data, Player const* t
  
      if (plr && plr->IsInSameRaidWith(target))
          visibleFlag |= UF_FLAG_PARTY_MEMBER;
@@ -99965,7 +99965,7 @@ index 38b49a27c..d548c920b 100644
  
      Creature const* creature = ToCreature();
      for (uint16 index = 0; index < m_valuesCount; ++index)
-@@ -13588,6 +14566,11 @@ void Unit::BuildValuesUpdate(uint8 updateType, ByteBuffer* data, Player const* t
+@@ -13653,6 +14631,11 @@ void Unit::BuildValuesUpdate(uint8 updateType, ByteBuffer* data, Player const* t
                      if (!target->CanSeeSpellClickOn(creature))
                          appendValue &= ~UNIT_NPC_FLAG_SPELLCLICK;
  
@@ -99977,7 +99977,7 @@ index 38b49a27c..d548c920b 100644
                  fieldBuffer << uint32(appendValue);
              }
              else if (index == UNIT_FIELD_AURASTATE)
-@@ -13693,6 +14676,24 @@ void Unit::BuildValuesUpdate(uint8 updateType, ByteBuffer* data, Player const* t
+@@ -13758,6 +14741,24 @@ void Unit::BuildValuesUpdate(uint8 updateType, ByteBuffer* data, Player const* t
                      else
                          fieldBuffer << m_uint32Values[index];
                  }
@@ -100003,7 +100003,7 @@ index 38b49a27c..d548c920b 100644
                      fieldBuffer << m_uint32Values[index];
              }
 diff --git a/src/server/game/Entities/Unit/Unit.h b/src/server/game/Entities/Unit/Unit.h
-index 8e0c2a7e8..62f98284f 100644
+index 943f46772..cb2b7ecdb 100644
 --- a/src/server/game/Entities/Unit/Unit.h
 +++ b/src/server/game/Entities/Unit/Unit.h
 @@ -331,7 +331,7 @@ struct PlayerMovementPendingChange
@@ -100015,7 +100015,7 @@ index 8e0c2a7e8..62f98284f 100644
  {
      CR_WEAPON_SKILL             = 0,
      CR_DEFENSE_SKILL            = 1,
-@@ -1268,6 +1268,18 @@ class TC_GAME_API Unit : public WorldObject
+@@ -1270,6 +1270,18 @@ class TC_GAME_API Unit : public WorldObject
          ObjectGuid GetCharmedGUID() const { return GetGuidValue(UNIT_FIELD_CHARM); }
          Unit* GetCharmed() const { return m_charmed; }
  
@@ -100034,7 +100034,7 @@ index 8e0c2a7e8..62f98284f 100644
          bool IsControlledByPlayer() const { return m_ControlledByPlayer; }
          Player* GetControllingPlayer() const;
          ObjectGuid GetCharmerOrOwnerGUID() const override { return IsCharmed() ? GetCharmerGUID() : GetOwnerGUID(); }
-@@ -1845,6 +1857,11 @@ class TC_GAME_API Unit : public WorldObject
+@@ -1848,6 +1860,11 @@ class TC_GAME_API Unit : public WorldObject
  
          std::string GetDebugInfo() const override;
  
@@ -100139,7 +100139,7 @@ index e746cc0fa..2fafc2dbc 100755
  
      Passenger->SendClearTarget();                            // SMSG_BREAK_TARGET
 diff --git a/src/server/game/Globals/ObjectMgr.cpp b/src/server/game/Globals/ObjectMgr.cpp
-index 26d75904a..d0083aa76 100644
+index ca4a4df4c..4d63827cb 100644
 --- a/src/server/game/Globals/ObjectMgr.cpp
 +++ b/src/server/game/Globals/ObjectMgr.cpp
 @@ -57,6 +57,10 @@
@@ -100165,7 +100165,7 @@ index 26d75904a..d0083aa76 100644
      if (uint32 badFlags = (cInfo->flags_extra & ~CREATURE_FLAG_EXTRA_DB_ALLOWED))
      {
          TC_LOG_ERROR("sql.sql", "Table `creature_template` lists creature (Entry: {}) with disallowed `flags_extra` {}, removing incorrect flag.", cInfo->Entry, badFlags);
-@@ -8949,6 +8958,82 @@ SkillRangeType GetSkillRangeType(SkillRaceClassInfoEntry const* rcEntry)
+@@ -8926,6 +8935,82 @@ SkillRangeType GetSkillRangeType(SkillRaceClassInfoEntry const* rcEntry)
      return SKILL_RANGE_LEVEL;
  }
  
@@ -100248,7 +100248,7 @@ index 26d75904a..d0083aa76 100644
  void ObjectMgr::LoadGameTele()
  {
      uint32 oldMSTime = getMSTime();
-@@ -10187,6 +10272,18 @@ GameObjectOverride const* ObjectMgr::GetGameObjectOverride(ObjectGuid::LowType s
+@@ -10164,6 +10249,18 @@ GameObjectOverride const* ObjectMgr::GetGameObjectOverride(ObjectGuid::LowType s
  
  CreatureTemplate const* ObjectMgr::GetCreatureTemplate(uint32 entry) const
  {
@@ -100268,7 +100268,7 @@ index 26d75904a..d0083aa76 100644
  }
  
 diff --git a/src/server/game/Globals/ObjectMgr.h b/src/server/game/Globals/ObjectMgr.h
-index df1ec3689..5c53001b4 100644
+index bb66bb827..39dbe523c 100644
 --- a/src/server/game/Globals/ObjectMgr.h
 +++ b/src/server/game/Globals/ObjectMgr.h
 @@ -170,6 +170,21 @@ struct GameTele
@@ -100293,7 +100293,7 @@ index df1ec3689..5c53001b4 100644
  enum ScriptsType
  {
      SCRIPTS_FIRST = 1,
-@@ -1213,6 +1228,8 @@ class TC_GAME_API ObjectMgr
+@@ -1210,6 +1225,8 @@ class TC_GAME_API ObjectMgr
  
          void LoadNPCSpellClickSpells();
  
@@ -100302,7 +100302,7 @@ index df1ec3689..5c53001b4 100644
          void LoadGameTele();
  
          void LoadGossipMenu();
-@@ -1469,6 +1486,8 @@ class TC_GAME_API ObjectMgr
+@@ -1466,6 +1483,8 @@ class TC_GAME_API ObjectMgr
          bool AddGameTele(GameTele& data);
          bool DeleteGameTele(std::string_view name);
  
@@ -100311,7 +100311,7 @@ index df1ec3689..5c53001b4 100644
          Trainer::Trainer const* GetTrainer(uint32 creatureId) const;
          std::vector<Trainer::Trainer const*> const& GetClassTrainers(uint8 classId) const { return _classTrainers.at(classId); }
  
-@@ -1630,6 +1649,8 @@ class TC_GAME_API ObjectMgr
+@@ -1627,6 +1646,8 @@ class TC_GAME_API ObjectMgr
          PageTextContainer _pageTextStore;
          InstanceTemplateContainer _instanceTemplateStore;
  
@@ -101197,10 +101197,10 @@ index 6eb87c058..742adb337 100644
      }
      else
 diff --git a/src/server/game/Handlers/GroupHandler.cpp b/src/server/game/Handlers/GroupHandler.cpp
-index 416dae8c5..731eb74cd 100644
+index a942abc5f..0eb3eb5c0 100644
 --- a/src/server/game/Handlers/GroupHandler.cpp
 +++ b/src/server/game/Handlers/GroupHandler.cpp
-@@ -35,6 +35,12 @@
+@@ -36,6 +36,12 @@
  #include "World.h"
  #include "WorldPacket.h"
  
@@ -101213,7 +101213,7 @@ index 416dae8c5..731eb74cd 100644
  class Aura;
  
  /* differeces from off:
-@@ -604,6 +610,14 @@ void WorldSession::HandleGroupChangeSubGroupOpcode(WorldPacket& recvData)
+@@ -598,6 +604,14 @@ void WorldSession::HandleGroupChangeSubGroupOpcode(WorldPacket& recvData)
      else
          guid = sCharacterCache->GetCharacterGuidByName(name);
  
@@ -101228,7 +101228,7 @@ index 416dae8c5..731eb74cd 100644
      if (guid.IsEmpty())
          return;
  
-@@ -904,6 +918,32 @@ void WorldSession::HandleRequestPartyMemberStatsOpcode(WorldPacket &recvData)
+@@ -898,6 +912,32 @@ void WorldSession::HandleRequestPartyMemberStatsOpcode(WorldPacket &recvData)
      ObjectGuid guid;
      recvData >> guid;
  
@@ -101371,7 +101371,7 @@ index 0909fb51c..5ef846d7e 100644
          {
              Group* group = player->GetGroup();
 diff --git a/src/server/game/Handlers/QueryHandler.cpp b/src/server/game/Handlers/QueryHandler.cpp
-index f008d6fa9..95c3e5e9f 100644
+index 165c310d1..d4357a5b7 100644
 --- a/src/server/game/Handlers/QueryHandler.cpp
 +++ b/src/server/game/Handlers/QueryHandler.cpp
 @@ -33,11 +33,51 @@
@@ -102001,7 +102001,7 @@ index b9dc787fa..4c0c6b1bd 100644
          {
              maxPacketCounterAllowed = 100;
 diff --git a/src/server/game/Spells/Auras/SpellAuraEffects.cpp b/src/server/game/Spells/Auras/SpellAuraEffects.cpp
-index debaef094..3d90cae8d 100644
+index b55405864..22436531a 100644
 --- a/src/server/game/Spells/Auras/SpellAuraEffects.cpp
 +++ b/src/server/game/Spells/Auras/SpellAuraEffects.cpp
 @@ -44,6 +44,11 @@
@@ -102086,7 +102086,7 @@ index debaef094..3d90cae8d 100644
  }
  
  void AuraEffect::HandleAuraModStateImmunity(AuraApplication const* aurApp, uint8 mode, bool apply) const
-@@ -5002,6 +5042,10 @@ void AuraEffect::HandlePeriodicTriggerSpellAuraTick(Unit* target, Unit* caster)
+@@ -4997,6 +5037,10 @@ void AuraEffect::HandlePeriodicTriggerSpellAuraTick(Unit* target, Unit* caster)
  
      if (SpellInfo const* triggeredSpellInfo = sSpellMgr->GetSpellInfo(triggerSpellId))
      {
@@ -102097,7 +102097,7 @@ index debaef094..3d90cae8d 100644
          if (Unit* triggerCaster = triggeredSpellInfo->NeedsToBeTriggeredByCaster(m_spellInfo) ? caster : target)
          {
              triggerCaster->CastSpell(target, triggerSpellId, this);
-@@ -5023,6 +5067,10 @@ void AuraEffect::HandlePeriodicTriggerSpellWithValueAuraTick(Unit* target, Unit*
+@@ -5018,6 +5062,10 @@ void AuraEffect::HandlePeriodicTriggerSpellWithValueAuraTick(Unit* target, Unit*
  
      if (SpellInfo const* triggeredSpellInfo = sSpellMgr->GetSpellInfo(triggerSpellId))
      {
@@ -102108,7 +102108,7 @@ index debaef094..3d90cae8d 100644
          if (Unit* triggerCaster = triggeredSpellInfo->NeedsToBeTriggeredByCaster(m_spellInfo) ? caster : target)
          {
              CastSpellExtraArgs args(this);
-@@ -5095,9 +5143,38 @@ void AuraEffect::HandlePeriodicDamageAurasTick(Unit* target, Unit* caster) const
+@@ -5090,9 +5138,38 @@ void AuraEffect::HandlePeriodicDamageAurasTick(Unit* target, Unit* caster) const
      damage = target->SpellDamageBonusTaken(caster, GetSpellInfo(), damage, DOT);
  
      bool crit = roll_chance_f(GetCritChanceFor(caster, target));
@@ -102147,7 +102147,7 @@ index debaef094..3d90cae8d 100644
      // Calculate armor mitigation
      if (Unit::IsDamageReducedByArmor(GetSpellInfo()->GetSchoolMask(), GetSpellInfo()))
      {
-@@ -5564,6 +5641,50 @@ void AuraEffect::HandleProcTriggerSpellAuraProc(AuraApplication* aurApp, ProcEve
+@@ -5559,6 +5636,50 @@ void AuraEffect::HandleProcTriggerSpellAuraProc(AuraApplication* aurApp, ProcEve
      if (SpellInfo const* triggeredSpellInfo = sSpellMgr->GetSpellInfo(triggerSpellId))
      {
          TC_LOG_DEBUG("spells.aura.effect", "AuraEffect::HandleProcTriggerSpellAuraProc: Triggering spell {} from aura {} proc", triggeredSpellInfo->Id, GetId());
@@ -102198,7 +102198,7 @@ index debaef094..3d90cae8d 100644
          triggerCaster->CastSpell(triggerTarget, triggeredSpellInfo->Id, this);
      }
      else
-@@ -5584,6 +5705,10 @@ void AuraEffect::HandleProcTriggerSpellWithValueAuraProc(AuraApplication* aurApp
+@@ -5579,6 +5700,10 @@ void AuraEffect::HandleProcTriggerSpellWithValueAuraProc(AuraApplication* aurApp
  
      if (SpellInfo const* triggeredSpellInfo = sSpellMgr->GetSpellInfo(triggerSpellId))
      {
@@ -102318,7 +102318,7 @@ index 093444e69..40eb69430 100644
      if (!procEntry)
          return 0;
 diff --git a/src/server/game/Spells/Spell.cpp b/src/server/game/Spells/Spell.cpp
-index 3986fc74b..c5b3c194b 100644
+index e91ac3889..dfd8eb0d1 100644
 --- a/src/server/game/Spells/Spell.cpp
 +++ b/src/server/game/Spells/Spell.cpp
 @@ -65,6 +65,10 @@
@@ -102598,7 +102598,7 @@ index 3986fc74b..c5b3c194b 100644
          unitCaster->AttackStop();
  }
  
-@@ -4832,9 +4966,38 @@ void Spell::TakePower()
+@@ -4831,9 +4965,38 @@ void Spell::TakePower()
          }
      }
  
@@ -102637,7 +102637,7 @@ index 3986fc74b..c5b3c194b 100644
          return;
      }
  
-@@ -5191,6 +5354,17 @@ SpellCastResult Spell::CheckCast(bool strict, uint32* param1 /*= nullptr*/, uint
+@@ -5190,6 +5353,17 @@ SpellCastResult Spell::CheckCast(bool strict, uint32* param1 /*= nullptr*/, uint
  
              return SPELL_FAILED_NOT_READY;
          }
@@ -102655,7 +102655,7 @@ index 3986fc74b..c5b3c194b 100644
      }
  
      if (m_spellInfo->HasAttribute(SPELL_ATTR7_IS_CHEAT_SPELL) && m_caster->IsUnit() && !m_caster->ToUnit()->HasUnitFlag2(UNIT_FLAG2_ALLOW_CHEAT_SPELLS))
-@@ -5393,6 +5567,11 @@ SpellCastResult Spell::CheckCast(bool strict, uint32* param1 /*= nullptr*/, uint
+@@ -5392,6 +5566,11 @@ SpellCastResult Spell::CheckCast(bool strict, uint32* param1 /*= nullptr*/, uint
          {
              if (spellEffectInfo.TargetA.GetTarget() == TARGET_UNIT_PET)
              {
@@ -102667,7 +102667,7 @@ index 3986fc74b..c5b3c194b 100644
                  if (!unitCaster->GetGuardianPet())
                  {
                      if (m_triggeredByAuraSpell)              // not report pet not existence for triggered spells
-@@ -5420,6 +5599,11 @@ SpellCastResult Spell::CheckCast(bool strict, uint32* param1 /*= nullptr*/, uint
+@@ -5419,6 +5598,11 @@ SpellCastResult Spell::CheckCast(bool strict, uint32* param1 /*= nullptr*/, uint
          }
  
      // zone check
@@ -102679,7 +102679,7 @@ index 3986fc74b..c5b3c194b 100644
      if (m_caster->GetTypeId() != TYPEID_PLAYER || !m_caster->ToPlayer()->IsGameMaster())
      {
          uint32 zone, area;
-@@ -5703,6 +5887,15 @@ SpellCastResult Spell::CheckCast(bool strict, uint32* param1 /*= nullptr*/, uint
+@@ -5702,6 +5886,15 @@ SpellCastResult Spell::CheckCast(bool strict, uint32* param1 /*= nullptr*/, uint
                      spellEffectInfo.TargetA.GetTarget() != TARGET_GAMEOBJECT_ITEM_TARGET)
                      break;
  
@@ -102695,7 +102695,7 @@ index 3986fc74b..c5b3c194b 100644
                  if (m_caster->GetTypeId() != TYPEID_PLAYER  // only players can open locks, gather etc.
                      // we need a go target in case of TARGET_GAMEOBJECT_TARGET
                      || (spellEffectInfo.TargetA.GetTarget() == TARGET_GAMEOBJECT_TARGET && !m_targets.GetGOTarget()))
-@@ -6045,6 +6238,13 @@ SpellCastResult Spell::CheckCast(bool strict, uint32* param1 /*= nullptr*/, uint
+@@ -6044,6 +6237,13 @@ SpellCastResult Spell::CheckCast(bool strict, uint32* param1 /*= nullptr*/, uint
                      if (!target->GetCharmerGUID().IsEmpty())
                          return SPELL_FAILED_CANT_BE_CHARMED;
  
@@ -102709,7 +102709,7 @@ index 3986fc74b..c5b3c194b 100644
                      if (target->GetOwner() && target->GetOwner()->GetTypeId() == TYPEID_PLAYER)
                          return SPELL_FAILED_TARGET_IS_PLAYER_CONTROLLED;
  
-@@ -6158,6 +6358,14 @@ SpellCastResult Spell::CheckCast(bool strict, uint32* param1 /*= nullptr*/, uint
+@@ -6155,6 +6355,14 @@ SpellCastResult Spell::CheckCast(bool strict, uint32* param1 /*= nullptr*/, uint
      {
          if (Unit* unitCaster = m_caster->ToUnit())
          {
@@ -102724,7 +102724,7 @@ index 3986fc74b..c5b3c194b 100644
              if (m_spellInfo->NeedsExplicitUnitTarget())
              {
                  if (!unitCaster->GetComboPoints(m_targets.GetUnitTarget()))
-@@ -6526,6 +6734,11 @@ SpellCastResult Spell::CheckRange(bool strict) const
+@@ -6523,6 +6731,11 @@ SpellCastResult Spell::CheckRange(bool strict) const
      float minRange, maxRange;
      std::tie(minRange, maxRange) = GetMinMaxRange(strict);
  
@@ -102736,7 +102736,7 @@ index 3986fc74b..c5b3c194b 100644
      // dont check max_range to strictly after cast
      if (m_spellInfo->RangeEntry && m_spellInfo->RangeEntry->Flags != SPELL_RANGE_MELEE && !strict)
          maxRange += std::min(MAX_SPELL_RANGE_TOLERANCE, maxRange*0.1f); // 10% but no more than MAX_SPELL_RANGE_TOLERANCE
-@@ -6550,6 +6763,14 @@ SpellCastResult Spell::CheckRange(bool strict) const
+@@ -6547,6 +6760,14 @@ SpellCastResult Spell::CheckRange(bool strict) const
  
      if (GameObject* goTarget = m_targets.GetGOTarget())
      {
@@ -102751,7 +102751,7 @@ index 3986fc74b..c5b3c194b 100644
          if (!goTarget->IsAtInteractDistance(m_caster->ToPlayer(), m_spellInfo))
              return SPELL_FAILED_OUT_OF_RANGE;
      }
-@@ -7225,6 +7446,37 @@ SpellCastResult Spell::CheckItems(uint32* param1 /*= nullptr*/, uint32* param2 /
+@@ -7222,6 +7443,37 @@ SpellCastResult Spell::CheckItems(uint32* param1 /*= nullptr*/, uint32* param2 /
  
  void Spell::Delayed() // only called in DealDamage()
  {
@@ -102789,7 +102789,7 @@ index 3986fc74b..c5b3c194b 100644
      Player* playerCaster = m_caster->ToPlayer();
      if (!playerCaster)
          return;
-@@ -7264,6 +7516,43 @@ void Spell::Delayed() // only called in DealDamage()
+@@ -7261,6 +7513,43 @@ void Spell::Delayed() // only called in DealDamage()
  
  void Spell::DelayedChannel()
  {
@@ -102833,7 +102833,7 @@ index 3986fc74b..c5b3c194b 100644
      Player* playerCaster = m_caster->ToPlayer();
      if (!playerCaster)
          return;
-@@ -7864,6 +8153,13 @@ SpellCastResult Spell::CanOpenLock(SpellEffectInfo const& spellEffectInfo, uint3
+@@ -7861,6 +8150,13 @@ SpellCastResult Spell::CanOpenLock(SpellEffectInfo const& spellEffectInfo, uint3
                      skillValue = m_CastItem || m_caster->GetTypeId() != TYPEID_PLAYER ?
                          0 : m_caster->ToPlayer()->GetSkillValue(skillId);
  
@@ -102847,7 +102847,7 @@ index 3986fc74b..c5b3c194b 100644
                      // skill bonus provided by casting spell (mostly item spells)
                      // add the effect base points modifier from the spell cast (cheat lock / skeleton key etc.)
                      if (spellEffectInfo.TargetA.GetTarget() == TARGET_GAMEOBJECT_ITEM_TARGET || spellEffectInfo.TargetB.GetTarget() == TARGET_GAMEOBJECT_ITEM_TARGET)
-@@ -8438,6 +8734,11 @@ WorldObjectSpellNearbyTargetCheck::WorldObjectSpellNearbyTargetCheck(float range
+@@ -8435,6 +8731,11 @@ WorldObjectSpellNearbyTargetCheck::WorldObjectSpellNearbyTargetCheck(float range
  
  bool WorldObjectSpellNearbyTargetCheck::operator()(WorldObject* target)
  {
@@ -102859,7 +102859,7 @@ index 3986fc74b..c5b3c194b 100644
      float dist = target->GetDistance(*_position);
      if (dist < _range && WorldObjectSpellTargetCheck::operator ()(target))
      {
-@@ -8462,6 +8763,11 @@ bool WorldObjectSpellAreaTargetCheck::operator()(WorldObject* target) const
+@@ -8459,6 +8760,11 @@ bool WorldObjectSpellAreaTargetCheck::operator()(WorldObject* target) const
      }
      else
      {
@@ -102886,10 +102886,10 @@ index d6289b043..54015606a 100644
          bool IsAutoRepeat() const { return m_autoRepeat; }
          void SetAutoRepeat(bool rep) { m_autoRepeat = rep; }
 diff --git a/src/server/game/Spells/SpellEffects.cpp b/src/server/game/Spells/SpellEffects.cpp
-index aa35d9c72..e7f151b09 100644
+index a86f72483..461bb8915 100644
 --- a/src/server/game/Spells/SpellEffects.cpp
 +++ b/src/server/game/Spells/SpellEffects.cpp
-@@ -492,6 +492,17 @@ void Spell::EffectSchoolDMG()
+@@ -493,6 +493,17 @@ void Spell::EffectSchoolDMG()
                      damage += int32(energy * multiple);
                      damage += int32(CalculatePct(unitCaster->ToPlayer()->GetComboPoints() * ap, 7));
                  }
@@ -102907,7 +102907,7 @@ index aa35d9c72..e7f151b09 100644
                  // Wrath
                  else if (m_spellInfo->SpellFamilyFlags[0] & 0x00000001)
                  {
-@@ -554,6 +565,52 @@ void Spell::EffectSchoolDMG()
+@@ -555,6 +566,52 @@ void Spell::EffectSchoolDMG()
                                  damage += combo * 40;
                          }
                      }
@@ -102960,7 +102960,7 @@ index aa35d9c72..e7f151b09 100644
                  }
                  // Eviscerate
                  else if (m_spellInfo->SpellFamilyFlags[0] & 0x00020000)
-@@ -570,6 +627,20 @@ void Spell::EffectSchoolDMG()
+@@ -571,6 +628,20 @@ void Spell::EffectSchoolDMG()
                                  damage += combo*40;
                          }
                      }
@@ -102981,7 +102981,7 @@ index aa35d9c72..e7f151b09 100644
                  }
                  break;
              }
-@@ -620,6 +691,27 @@ void Spell::EffectSchoolDMG()
+@@ -621,6 +692,27 @@ void Spell::EffectSchoolDMG()
                              damage += irand(int32(dmg_min), int32(dmg_max));
                          damage += int32(caster->GetAmmoDPS() * caster->GetAttackTime(RANGED_ATTACK) * 0.001f);
                      }
@@ -103009,7 +103009,7 @@ index aa35d9c72..e7f151b09 100644
                  }
                  break;
              }
-@@ -721,6 +813,60 @@ void Spell::EffectTriggerSpell()
+@@ -722,6 +814,60 @@ void Spell::EffectTriggerSpell()
          // special cases
          switch (triggered_spell_id)
          {
@@ -103070,7 +103070,7 @@ index aa35d9c72..e7f151b09 100644
              // Mirror Image
              case 58832:
              {
-@@ -784,6 +930,10 @@ void Spell::EffectTriggerSpell()
+@@ -785,6 +931,10 @@ void Spell::EffectTriggerSpell()
          return;
      }
  
@@ -103081,7 +103081,7 @@ index aa35d9c72..e7f151b09 100644
      SpellCastTargets targets;
      if (effectHandleMode == SPELL_EFFECT_HANDLE_LAUNCH_TARGET)
      {
-@@ -841,6 +991,10 @@ void Spell::EffectTriggerMissileSpell()
+@@ -842,6 +992,10 @@ void Spell::EffectTriggerMissileSpell()
          return;
      }
  
@@ -103092,7 +103092,7 @@ index aa35d9c72..e7f151b09 100644
      SpellCastTargets targets;
      if (effectHandleMode == SPELL_EFFECT_HANDLE_HIT_TARGET)
      {
-@@ -1115,6 +1269,11 @@ void Spell::EffectPowerDrain()
+@@ -1116,6 +1270,11 @@ void Spell::EffectPowerDrain()
      if (powerType == POWER_MANA)
          power -= unitTarget->GetSpellCritDamageReduction(power);
  
@@ -103104,7 +103104,7 @@ index aa35d9c72..e7f151b09 100644
      int32 newDamage = -(unitTarget->ModifyPower(powerType, -int32(power)));
  
      // Don't restore from self drain
-@@ -1773,6 +1932,48 @@ void Spell::EffectOpenLock()
+@@ -1774,6 +1933,48 @@ void Spell::EffectOpenLock()
      if (effectHandleMode != SPELL_EFFECT_HANDLE_HIT_TARGET)
          return;
  
@@ -103153,7 +103153,7 @@ index aa35d9c72..e7f151b09 100644
      if (m_caster->GetTypeId() != TYPEID_PLAYER)
      {
          TC_LOG_DEBUG("spells", "WORLD: Open Lock - No Player Caster!");
-@@ -3067,6 +3268,14 @@ void Spell::EffectWeaponDmg()
+@@ -3068,6 +3269,14 @@ void Spell::EffectWeaponDmg()
                      if (Item* item = unitCaster->ToPlayer()->GetWeaponForAttack(m_attackType, true))
                          if (item->GetTemplate()->GetSubClass() == ITEM_SUBCLASS_WEAPON_DAGGER)
                              totalDamagePercentMod *= 1.5f;
@@ -103168,7 +103168,7 @@ index aa35d9c72..e7f151b09 100644
              }
              // Mutilate (for each hand)
              else if (m_spellInfo->SpellFamilyFlags[1] & 0x6)
-@@ -3410,6 +3619,14 @@ void Spell::EffectSummonObjectWild()
+@@ -3411,6 +3620,14 @@ void Spell::EffectSummonObjectWild()
              if (Battleground* bg = player->GetBattleground())
                  bg->SetDroppedFlagGUID(pGameObj->GetGUID(), player->GetTeam() == ALLIANCE ? TEAM_HORDE: TEAM_ALLIANCE);
  
@@ -103183,7 +103183,7 @@ index aa35d9c72..e7f151b09 100644
      if (GameObject* linkedTrap = pGameObj->GetLinkedTrap())
      {
          linkedTrap->SetRespawnTime(duration > 0 ? duration / IN_MILLISECONDS : 0);
-@@ -3577,6 +3794,10 @@ void Spell::EffectSanctuary()
+@@ -3578,6 +3795,10 @@ void Spell::EffectSanctuary()
          // stop all pve combat for players outside dungeons, suppress pvp combat
          unitTarget->CombatStop(false, false);
      }
@@ -103194,7 +103194,7 @@ index aa35d9c72..e7f151b09 100644
      else
      {
          // in dungeons (or for nonplayers), reset this unit on all enemies' threat lists
-@@ -4228,6 +4449,11 @@ void Spell::EffectSkinning()
+@@ -4231,6 +4452,11 @@ void Spell::EffectSkinning()
  
      uint32 skill = creature->GetCreatureTemplate()->GetRequiredLootSkill();
  
@@ -103206,7 +103206,7 @@ index aa35d9c72..e7f151b09 100644
      creature->RemoveUnitFlag(UNIT_FLAG_SKINNABLE);
      creature->SetDynamicFlag(UNIT_DYNFLAG_LOOTABLE);
      player->SendLoot(creature->GetGUID(), LOOT_SKINNING);
-@@ -5236,6 +5462,21 @@ void Spell::SummonGuardian(SpellEffectInfo const& spellEffectInfo, uint32 entry,
+@@ -5239,6 +5465,21 @@ void Spell::SummonGuardian(SpellEffectInfo const& spellEffectInfo, uint32 entry,
      if (Player* modOwner = unitCaster->GetSpellModOwner())
          modOwner->ApplySpellMod(m_spellInfo->Id, SPELLMOD_DURATION, duration);
  
@@ -103228,7 +103228,7 @@ index aa35d9c72..e7f151b09 100644
      //TempSummonType summonType = (duration == 0) ? TEMPSUMMON_DEAD_DESPAWN : TEMPSUMMON_TIMED_DESPAWN;
      Map* map = unitCaster->GetMap();
      for (uint32 count = 0; count < numGuardians; ++count)
-@@ -5262,6 +5503,19 @@ void Spell::SummonGuardian(SpellEffectInfo const& spellEffectInfo, uint32 entry,
+@@ -5265,6 +5506,19 @@ void Spell::SummonGuardian(SpellEffectInfo const& spellEffectInfo, uint32 entry,
  
          if (summon->GetEntry() == 27893)
          {
@@ -103552,7 +103552,7 @@ index ac6302dd4..4a5b6a469 100644
      {
          damageTaken += damage;
 diff --git a/src/server/scripts/Northrend/IcecrownCitadel/boss_icecrown_gunship_battle.cpp b/src/server/scripts/Northrend/IcecrownCitadel/boss_icecrown_gunship_battle.cpp
-index b1945efde..7d1fc98d6 100644
+index f5331984d..4fd5a9786 100644
 --- a/src/server/scripts/Northrend/IcecrownCitadel/boss_icecrown_gunship_battle.cpp
 +++ b/src/server/scripts/Northrend/IcecrownCitadel/boss_icecrown_gunship_battle.cpp
 @@ -38,6 +38,10 @@
@@ -103593,7 +103593,7 @@ index b1945efde..7d1fc98d6 100644
                  creatures.clear();
                  GetCreatureListWithEntryInGrid(creatures, me, _teamInInstance == HORDE ? NPC_HORDE_GUNSHIP_CANNON : NPC_ALLIANCE_GUNSHIP_CANNON, 200.0f);
                  for (std::list<Creature*>::iterator itr = creatures.begin(); itr != creatures.end(); ++itr)
-@@ -1516,6 +1533,17 @@ struct npc_gunship_boarding_addAI : public gunship_npc_AI
+@@ -1510,6 +1527,17 @@ struct npc_gunship_boarding_addAI : public gunship_npc_AI
              return !me->_IsTargetAcceptable(player) || !me->CanStartAttack(player, true);
          });
  
@@ -104665,7 +104665,7 @@ index 378575c77..0492a5de2 100644
  char constexpr ItemExtendedCostEntryfmt[] = "niiiiiiiiiiiiiix";
  char constexpr ItemLimitCategoryEntryfmt[] = "nxxxxxxxxxxxxxxxxxii";
 diff --git a/src/server/shared/SharedDefines.h b/src/server/shared/SharedDefines.h
-index f98c877b5..017cb8192 100644
+index 0cea6168a..785230dd6 100644
 --- a/src/server/shared/SharedDefines.h
 +++ b/src/server/shared/SharedDefines.h
 @@ -209,7 +209,14 @@ enum UnitClass
